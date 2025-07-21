@@ -23,3 +23,16 @@ def test_rejects_overlap_larger_than_size():
 def test_rejects_unknown_unit():
     with pytest.raises(ValueError):
         ChunkConfig(unit="sentence")
+
+
+from embedding_drift_watch.chunking import chunk_text
+
+
+def test_chunk_text_empty_returns_empty_list():
+    assert chunk_text("") == []
+
+
+def test_chunk_text_char_no_overlap():
+    text = "a" * 10
+    chunks = chunk_text(text, ChunkConfig(size=4, overlap=0, unit="char"))
+    assert chunks == ["aaaa", "aaaa", "aa"]
