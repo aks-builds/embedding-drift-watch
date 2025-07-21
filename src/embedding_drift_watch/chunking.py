@@ -29,3 +29,20 @@ class ChunkConfig:
 
     def as_dict(self) -> dict:
         return {"size": self.size, "overlap": self.overlap, "unit": self.unit}
+
+
+def chunk_text(text: str, config: ChunkConfig | None = None) -> list[str]:
+    """Split ``text`` into overlapping chunks according to ``config``."""
+    config = config or ChunkConfig()
+    if not text:
+        return []
+
+    tokens = list(text)
+    step = config.size - config.overlap
+    chunks = []
+    for start in range(0, len(tokens), step):
+        piece = tokens[start : start + config.size]
+        if not piece:
+            continue
+        chunks.append("".join(piece))
+    return chunks
