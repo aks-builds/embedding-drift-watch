@@ -37,12 +37,17 @@ def chunk_text(text: str, config: ChunkConfig | None = None) -> list[str]:
     if not text:
         return []
 
-    tokens = list(text)
+    if config.unit == "word":
+        tokens = text.split()
+    else:
+        tokens = list(text)
+
     step = config.size - config.overlap
     chunks = []
     for start in range(0, len(tokens), step):
         piece = tokens[start : start + config.size]
         if not piece:
             continue
-        chunks.append("".join(piece))
+        chunk = " ".join(piece) if config.unit == "word" else "".join(piece)
+        chunks.append(chunk)
     return chunks
