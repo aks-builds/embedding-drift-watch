@@ -36,3 +36,9 @@ def test_chunk_text_char_no_overlap():
     text = "a" * 10
     chunks = chunk_text(text, ChunkConfig(size=4, overlap=0, unit="char"))
     assert chunks == ["aaaa", "aaaa", "aa"]
+
+
+def test_chunk_text_word_unit():
+    text = "one two three four five"
+    chunks = chunk_text(text, ChunkConfig(size=2, overlap=0, unit="word"))
+    assert chunks == ["one two", "three four", "five"]
