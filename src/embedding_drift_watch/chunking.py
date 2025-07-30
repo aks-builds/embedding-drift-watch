@@ -42,6 +42,8 @@ def chunk_text(text: str, config: ChunkConfig | None = None) -> list[str]:
     else:
         tokens = list(text)
 
+    # step < size whenever overlap > 0, so consecutive windows share
+    # `overlap` tokens with the previous chunk.
     step = config.size - config.overlap
     chunks = []
     for start in range(0, len(tokens), step):
