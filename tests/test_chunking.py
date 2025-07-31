@@ -42,3 +42,8 @@ def test_chunk_text_word_unit():
     text = "one two three four five"
     chunks = chunk_text(text, ChunkConfig(size=2, overlap=0, unit="word"))
     assert chunks == ["one two", "three four", "five"]
+
+
+def test_chunk_text_shorter_than_size_returns_single_chunk():
+    chunks = chunk_text("hi", ChunkConfig(size=10))
+    assert chunks == ["hi"]
