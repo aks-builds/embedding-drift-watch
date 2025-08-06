@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 from dataclasses import dataclass
 
+import numpy as np
+
 
 def _char_ngrams(text: str, n: int) -> list[str]:
     normalized = text.lower()
@@ -20,6 +22,14 @@ def _hash_to_index(token: str, dims: int) -> int:
 def _hash_sign(token: str) -> float:
     digest = hashlib.sha256((token + "::sign").encode("utf-8")).digest()
     return 1.0 if digest[0] % 2 == 0 else -1.0
+
+
+def normalize(vec: np.ndarray) -> np.ndarray:
+    """L2-normalize a vector, returning a zero vector unchanged."""
+    norm = np.linalg.norm(vec)
+    if norm == 0:
+        return vec
+    return vec / norm
 
 
 @dataclass(frozen=True)
