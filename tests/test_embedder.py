@@ -26,3 +26,20 @@ def test_embedder_config_defaults():
 def test_embedder_config_as_dict():
     config = EmbedderConfig(dims=64, ngram_size=2, name="x", version="2")
     assert config.as_dict() == {"dims": 64, "ngram_size": 2, "name": "x", "version": "2"}
+
+
+import numpy as np
+
+from embedding_drift_watch.embedder import normalize
+
+
+def test_normalize_unit_length():
+    vec = np.array([3.0, 4.0])
+    result = normalize(vec)
+    assert np.isclose(np.linalg.norm(result), 1.0)
+
+
+def test_normalize_zero_vector_stays_zero():
+    vec = np.zeros(5)
+    result = normalize(vec)
+    assert np.array_equal(result, vec)
