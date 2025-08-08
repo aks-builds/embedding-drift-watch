@@ -53,3 +53,19 @@ class EmbedderConfig:
             "name": self.name,
             "version": self.version,
         }
+
+
+class HashingEmbedder:
+    """A deterministic char-ngram hashing-trick vectorizer."""
+
+    def __init__(self, config: EmbedderConfig | None = None):
+        self.config = config or EmbedderConfig()
+
+    def embed(self, text: str) -> np.ndarray:
+        """Embed a single piece of text into a vector."""
+        vec = np.zeros(self.config.dims, dtype=np.float64)
+        ngrams = _char_ngrams(text, self.config.ngram_size)
+        for gram in ngrams:
+            idx = _hash_to_index(gram, self.config.dims)
+            vec[idx] += _hash_sign(gram)
+        return vec
