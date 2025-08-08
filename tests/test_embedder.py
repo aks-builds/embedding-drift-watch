@@ -43,3 +43,19 @@ def test_normalize_zero_vector_stays_zero():
     vec = np.zeros(5)
     result = normalize(vec)
     assert np.array_equal(result, vec)
+
+
+from embedding_drift_watch.embedder import EmbedderConfig, HashingEmbedder
+
+
+def test_embed_returns_correct_dimension():
+    embedder = HashingEmbedder(EmbedderConfig(dims=32))
+    vec = embedder.embed("hello world")
+    assert vec.shape == (32,)
+
+
+def test_embed_is_deterministic():
+    embedder = HashingEmbedder(EmbedderConfig())
+    a = embedder.embed("some canary text")
+    b = embedder.embed("some canary text")
+    assert (a == b).all()
