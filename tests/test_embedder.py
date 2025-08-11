@@ -59,3 +59,15 @@ def test_embed_is_deterministic():
     a = embedder.embed("some canary text")
     b = embedder.embed("some canary text")
     assert (a == b).all()
+
+
+def test_embed_many_stacks_vectors():
+    embedder = HashingEmbedder(EmbedderConfig(dims=16))
+    matrix = embedder.embed_many(["a", "b", "c"])
+    assert matrix.shape == (3, 16)
+
+
+def test_embed_many_empty_list():
+    embedder = HashingEmbedder(EmbedderConfig(dims=16))
+    matrix = embedder.embed_many([])
+    assert matrix.shape == (0, 16)
