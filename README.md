@@ -23,3 +23,17 @@ new vectors to the baseline using cosine distance and nearest-neighbor
 stability. When the comparison crosses a threshold, it reports that the
 corpus likely needs re-embedding - and the stored provenance makes it
 possible to tell *why* the drift happened.
+
+## Embedding without a network call
+
+There is no bundled embedding model and no API key. `HashingEmbedder` is a
+deterministic char-ngram hashing-trick vectorizer built on `numpy`, so the
+whole tool runs fully offline and produces identical vectors for identical
+input every time:
+
+```python
+from embedding_drift_watch.embedder import EmbedderConfig, HashingEmbedder
+
+embedder = HashingEmbedder(EmbedderConfig(dims=256, ngram_size=3))
+vector = embedder.embed("some document text")
+```
