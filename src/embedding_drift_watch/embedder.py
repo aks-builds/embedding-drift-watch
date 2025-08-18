@@ -68,7 +68,7 @@ class HashingEmbedder:
         for gram in ngrams:
             idx = _hash_to_index(gram, self.config.dims)
             vec[idx] += _hash_sign(gram)
-        return vec
+        return normalize(vec)
 
     def embed_many(self, texts: list[str]) -> np.ndarray:
         """Embed a list of texts, returning a (len(texts), dims) matrix."""
