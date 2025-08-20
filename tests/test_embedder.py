@@ -71,3 +71,15 @@ def test_embed_many_empty_list():
     embedder = HashingEmbedder(EmbedderConfig(dims=16))
     matrix = embedder.embed_many([])
     assert matrix.shape == (0, 16)
+
+
+def test_embed_empty_string_is_zero_vector():
+    embedder = HashingEmbedder(EmbedderConfig(dims=16))
+    vec = embedder.embed("")
+    assert np.array_equal(vec, np.zeros(16))
+
+
+def test_embed_nonempty_text_is_unit_length():
+    embedder = HashingEmbedder(EmbedderConfig())
+    vec = embedder.embed("canary document about retrieval")
+    assert np.isclose(np.linalg.norm(vec), 1.0)
