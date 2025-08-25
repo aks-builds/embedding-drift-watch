@@ -8,3 +8,9 @@ All notable changes to this project are documented in this file.
 - Project scaffolding: package layout, license, pytest configuration.
 - `ChunkConfig` and `chunk_text` for splitting documents into overlapping
   char- or word-based chunks.
+- `HashingEmbedder`: a deterministic, offline char-ngram hashing-trick
+  vectorizer built on numpy.
+
+### Fixed
+- `HashingEmbedder.embed` now L2-normalizes its output; it previously
+  returned raw, un-normalized vectors.
