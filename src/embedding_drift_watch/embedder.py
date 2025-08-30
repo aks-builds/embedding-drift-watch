@@ -1,4 +1,9 @@
-"""Deterministic, offline embedding via the hashing trick."""
+"""Deterministic, offline embedding via the hashing trick.
+
+This is not meant to compete with real embedding models on quality - it
+exists so the whole tool runs without any network access or API keys,
+which makes drift-detection experiments fully reproducible and testable.
+"""
 from __future__ import annotations
 
 import hashlib
