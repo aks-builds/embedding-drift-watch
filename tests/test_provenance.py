@@ -1,0 +1,15 @@
+from embedding_drift_watch.provenance import compute_preprocessing_hash
+
+
+def test_hash_is_deterministic():
+    assert compute_preprocessing_hash("hello") == compute_preprocessing_hash("hello")
+
+
+def test_hash_differs_for_different_text():
+    assert compute_preprocessing_hash("hello") != compute_preprocessing_hash("world")
+
+
+def test_hash_is_short_hex_string():
+    digest = compute_preprocessing_hash("hello")
+    assert len(digest) == 16
+    int(digest, 16)  # should not raise
