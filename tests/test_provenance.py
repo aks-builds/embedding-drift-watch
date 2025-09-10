@@ -25,3 +25,9 @@ def test_provenance_create_captures_config():
     assert prov.model_name == "m"
     assert prov.model_version == "2"
     assert prov.chunk_config == {"size": 50, "overlap": 0, "unit": "char"}
+
+
+def test_provenance_roundtrip():
+    original = Provenance.create(EmbedderConfig(), ChunkConfig(), "text")
+    restored = Provenance.from_dict(original.to_dict())
+    assert restored == original
