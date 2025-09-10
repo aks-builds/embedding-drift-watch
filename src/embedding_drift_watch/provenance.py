@@ -37,3 +37,22 @@ class Provenance:
             preprocessing_hash=compute_preprocessing_hash(chunk_text),
             chunk_config=chunk_config.as_dict(),
         )
+
+    def to_dict(self) -> dict:
+        return {
+            "model_name": self.model_name,
+            "model_version": self.model_version,
+            "preprocessing_hash": self.preprocessing_hash,
+            "chunk_config": self.chunk_config,
+            "created_at": self.created_at,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Provenance":
+        return cls(
+            model_name=data["model_name"],
+            model_version=data["model_version"],
+            preprocessing_hash=data["preprocessing_hash"],
+            chunk_config=data["chunk_config"],
+            created_at=data.get("created_at", 0.0),
+        )
