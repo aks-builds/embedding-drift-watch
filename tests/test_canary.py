@@ -13,3 +13,11 @@ def test_canary_set_holds_docs():
     docs = [CanaryDoc(doc_id="a", text="hello")]
     canary = CanarySet(docs)
     assert list(canary) == docs
+
+
+def test_from_directory_loads_txt_files(tmp_path):
+    (tmp_path / "doc1.txt").write_text("first document")
+    (tmp_path / "doc2.txt").write_text("second document")
+    canary = CanarySet.from_directory(tmp_path)
+    ids = sorted(d.doc_id for d in canary)
+    assert ids == ["doc1", "doc2"]
