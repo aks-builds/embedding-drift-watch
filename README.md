@@ -37,3 +37,10 @@ from embedding_drift_watch.embedder import EmbedderConfig, HashingEmbedder
 embedder = HashingEmbedder(EmbedderConfig(dims=256, ngram_size=3))
 vector = embedder.embed("some document text")
 ```
+
+## Provenance
+
+Every vector this tool stores is paired with a `Provenance` record capturing
+the embedder name/version, the chunking configuration used, a hash of the
+exact preprocessed text, and a timestamp - so when drift shows up later,
+there is enough information stored alongside the vectors to explain why.
