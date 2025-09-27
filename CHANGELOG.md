@@ -14,3 +14,9 @@ All notable changes to this project are documented in this file.
 ### Fixed
 - `HashingEmbedder.embed` now L2-normalizes its output; it previously
   returned raw, un-normalized vectors.
+
+### Added
+- `Provenance` record (model name/version, preprocessing hash, chunk
+  config, timestamp) with JSON-friendly serialization.
+- `CanarySet` for loading a fixed benchmark of canary documents from a
+  directory of `.txt` files.
