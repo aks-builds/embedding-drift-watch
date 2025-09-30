@@ -21,3 +21,11 @@ def test_from_directory_loads_txt_files(tmp_path):
     canary = CanarySet.from_directory(tmp_path)
     ids = sorted(d.doc_id for d in canary)
     assert ids == ["doc1", "doc2"]
+
+
+def test_from_directory_skips_blank_files(tmp_path):
+    (tmp_path / "real.txt").write_text("has content")
+    (tmp_path / "blank.txt").write_text("   \n  ")
+    canary = CanarySet.from_directory(tmp_path)
+    ids = [d.doc_id for d in canary]
+    assert ids == ["real"]
