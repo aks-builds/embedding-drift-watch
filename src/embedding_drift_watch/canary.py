@@ -28,8 +28,9 @@ class CanarySet:
             raise CanarySetError(f"canary directory not found: {directory}")
         docs = []
         for file in sorted(directory.glob("*.txt")):
-            text = file.read_text(encoding="utf-8")
-            docs.append(CanaryDoc(doc_id=file.stem, text=text))
+            text = file.read_text(encoding="utf-8").strip()
+            if text:
+                docs.append(CanaryDoc(doc_id=file.stem, text=text))
         return cls(docs)
 
     def __len__(self) -> int:
