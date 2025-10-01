@@ -1,6 +1,7 @@
 """Loading canary document sets used as a fixed benchmark for drift checks."""
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -31,6 +32,21 @@ class CanarySet:
             text = file.read_text(encoding="utf-8").strip()
             if text:
                 docs.append(CanaryDoc(doc_id=file.stem, text=text))
+        return cls(docs)
+
+    @classmethod
+    def from_jsonl(cls, path: str | Path) -> "CanarySet":
+        file = Path(path)
+        if not file.is_file():
+            raise CanarySetError(f"canary file not found: {file}")
+        docs = []
+        with file.open(encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                record = json.loads(line)
+                docs.append(CanaryDoc(doc_id=record["id"], text=record["text"]))
         return cls(docs)
 
     def __len__(self) -> int:
