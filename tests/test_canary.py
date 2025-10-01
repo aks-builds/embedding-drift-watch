@@ -29,3 +29,11 @@ def test_from_directory_skips_blank_files(tmp_path):
     canary = CanarySet.from_directory(tmp_path)
     ids = [d.doc_id for d in canary]
     assert ids == ["real"]
+
+
+def test_from_jsonl_loads_records(tmp_path):
+    jsonl = tmp_path / "canaries.jsonl"
+    jsonl.write_text('{"id": "a", "text": "alpha"}\n{"id": "b", "text": "beta"}\n')
+    canary = CanarySet.from_jsonl(jsonl)
+    ids = [d.doc_id for d in canary]
+    assert ids == ["a", "b"]
