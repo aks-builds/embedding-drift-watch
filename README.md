@@ -44,3 +44,17 @@ Every vector this tool stores is paired with a `Provenance` record capturing
 the embedder name/version, the chunking configuration used, a hash of the
 exact preprocessed text, and a timestamp - so when drift shows up later,
 there is enough information stored alongside the vectors to explain why.
+
+## Canary documents
+
+A canary set is loaded from either a directory of `.txt` files or a
+`.jsonl` file with `{"id": ..., "text": ...}` records per line:
+
+```python
+from embedding_drift_watch.canary import CanarySet
+
+canary = CanarySet.from_directory("examples/canary")
+```
+
+See `examples/canary/` and `examples/run_example.py` in this repository for
+a small, runnable set of canary documents.
