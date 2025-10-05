@@ -37,3 +37,10 @@ def test_from_jsonl_loads_records(tmp_path):
     canary = CanarySet.from_jsonl(jsonl)
     ids = [d.doc_id for d in canary]
     assert ids == ["a", "b"]
+
+
+def test_canary_set_len_and_iter():
+    docs = [CanaryDoc(doc_id="a", text="x"), CanaryDoc(doc_id="b", text="y")]
+    canary = CanarySet(docs)
+    assert len(canary) == 2
+    assert [d.doc_id for d in canary] == ["a", "b"]
