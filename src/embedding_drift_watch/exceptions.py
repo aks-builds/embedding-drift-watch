@@ -7,3 +7,7 @@ class EmbeddingDriftWatchError(Exception):
 
 class CanarySetError(EmbeddingDriftWatchError):
     """Raised when a canary document set cannot be loaded."""
+
+
+class BaselineError(EmbeddingDriftWatchError):
+    """Raised when a baseline cannot be saved or loaded."""
