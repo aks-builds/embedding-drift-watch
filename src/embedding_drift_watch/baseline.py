@@ -1,6 +1,10 @@
 """Persistent storage of baseline vectors and their provenance."""
 from __future__ import annotations
 
+import json
+import time
+from pathlib import Path
+
 from .exceptions import BaselineError
 from .provenance import Provenance
 
@@ -16,3 +20,18 @@ class BaselineStore:
         self.doc_ids = doc_ids
         self.vectors = vectors
         self.provenance = provenance
+        self.created_at = time.time()
+
+    def save(self, path: str | Path) -> None:
+        import numpy as np
+
+        directory = Path(path)
+        directory.mkdir(parents=True, exist_ok=True)
+        np.save(directory / "vectors.npy", self.vectors)
+        meta = {
+            "format_version": self.FORMAT_VERSION,
+            "created_at": self.created_at,
+            "doc_ids": self.doc_ids,
+            "provenance": [p.to_dict() for p in self.provenance],
+        }
+        (directory / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
