@@ -24,3 +24,14 @@ def test_save_creates_expected_files(tmp_path):
     store.save(tmp_path / "baseline")
     assert (tmp_path / "baseline" / "vectors.npy").exists()
     assert (tmp_path / "baseline" / "meta.json").exists()
+
+
+def test_save_load_roundtrip(tmp_path):
+    prov = [Provenance.create(EmbedderConfig(), ChunkConfig(), "text")]
+    original = BaselineStore(["a"], np.ones((1, 4)), prov)
+    original.save(tmp_path / "baseline")
+
+    loaded = BaselineStore.load(tmp_path / "baseline")
+    assert loaded.doc_ids == original.doc_ids
+    assert np.array_equal(loaded.vectors, original.vectors)
+    assert loaded.provenance[0].model_name == prov[0].model_name
