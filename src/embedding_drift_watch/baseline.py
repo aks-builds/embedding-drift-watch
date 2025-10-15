@@ -35,3 +35,19 @@ class BaselineStore:
             "provenance": [p.to_dict() for p in self.provenance],
         }
         (directory / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+    @classmethod
+    def load(cls, path: str | Path) -> "BaselineStore":
+        import numpy as np
+
+        directory = Path(path)
+        vectors_file = directory / "vectors.npy"
+        meta_file = directory / "meta.json"
+        if not vectors_file.is_file() or not meta_file.is_file():
+            raise BaselineError(f"no baseline found at {directory}")
+        vectors = np.load(vectors_file)
+        meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        provenance = [Provenance.from_dict(p) for p in meta["provenance"]]
+        store = cls(meta["doc_ids"], vectors, provenance)
+        store.created_at = meta["created_at"]
+        return store
