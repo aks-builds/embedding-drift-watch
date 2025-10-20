@@ -1,0 +1,3 @@
+A canary set is a small, fixed collection of documents whose embeddings are
+checked repeatedly over time. If their relative positions shift
+significantly, the full corpus likely needs re-embedding too.

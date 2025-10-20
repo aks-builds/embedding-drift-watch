@@ -1,0 +1,3 @@
+Vector search relies on the geometry of the embedding space staying stable
+over time. Re-embedding a large corpus is expensive, so teams need a cheap
+signal for when it is actually necessary.
