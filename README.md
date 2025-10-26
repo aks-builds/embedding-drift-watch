@@ -58,3 +58,9 @@ canary = CanarySet.from_directory("examples/canary")
 
 See `examples/canary/` and `examples/run_example.py` in this repository for
 a small, runnable set of canary documents.
+
+Try it:
+
+```bash
+python examples/run_example.py
+```
