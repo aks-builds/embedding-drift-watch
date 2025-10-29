@@ -19,4 +19,6 @@ All notable changes to this project are documented in this file.
 - `Provenance` record (model name/version, preprocessing hash, chunk
   config, timestamp) with JSON-friendly serialization.
 - `CanarySet` for loading a fixed benchmark of canary documents from a
-  directory of `.txt` files.
+  directory of `.txt` files or a `.jsonl` file.
+- `BaselineStore` for saving/loading canary vectors and provenance to disk.
+- `examples/` with a small runnable canary set.
