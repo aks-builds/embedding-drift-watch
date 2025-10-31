@@ -49,5 +49,5 @@ class BaselineStore:
         meta = json.loads(meta_file.read_text(encoding="utf-8"))
         provenance = [Provenance.from_dict(p) for p in meta["provenance"]]
         store = cls(meta["doc_ids"], vectors, provenance)
-        store.created_at = meta["created_at"]
+        store.created_at = meta.get("created_at", store.created_at)
         return store

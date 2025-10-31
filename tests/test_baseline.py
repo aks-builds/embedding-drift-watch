@@ -35,3 +35,19 @@ def test_save_load_roundtrip(tmp_path):
     assert loaded.doc_ids == original.doc_ids
     assert np.array_equal(loaded.vectors, original.vectors)
     assert loaded.provenance[0].model_name == prov[0].model_name
+
+
+def test_load_handles_missing_created_at(tmp_path):
+    import json
+
+    prov = [Provenance.create(EmbedderConfig(), ChunkConfig(), "text")]
+    store = BaselineStore(["a"], np.ones((1, 4)), prov)
+    store.save(tmp_path / "baseline")
+
+    meta_path = tmp_path / "baseline" / "meta.json"
+    meta = json.loads(meta_path.read_text())
+    del meta["created_at"]
+    meta_path.write_text(json.dumps(meta))
+
+    loaded = BaselineStore.load(tmp_path / "baseline")
+    assert loaded.doc_ids == ["a"]
