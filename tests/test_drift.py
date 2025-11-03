@@ -1,0 +1,26 @@
+import numpy as np
+
+from embedding_drift_watch.drift import cosine_distance
+
+
+def test_cosine_distance_identical_vectors_is_zero():
+    v = np.array([1.0, 2.0, 3.0])
+    assert np.isclose(cosine_distance(v, v), 0.0)
+
+
+def test_cosine_distance_orthogonal_vectors_is_one():
+    a = np.array([1.0, 0.0])
+    b = np.array([0.0, 1.0])
+    assert np.isclose(cosine_distance(a, b), 1.0)
+
+
+def test_cosine_distance_opposite_vectors_is_two():
+    a = np.array([1.0, 0.0])
+    b = np.array([-1.0, 0.0])
+    assert np.isclose(cosine_distance(a, b), 2.0)
+
+
+def test_cosine_distance_zero_vector_returns_one():
+    a = np.zeros(3)
+    b = np.array([1.0, 2.0, 3.0])
+    assert cosine_distance(a, b) == 1.0
