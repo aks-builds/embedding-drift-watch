@@ -11,3 +11,7 @@ class CanarySetError(EmbeddingDriftWatchError):
 
 class BaselineError(EmbeddingDriftWatchError):
     """Raised when a baseline cannot be saved or loaded."""
+
+
+class DriftComparisonError(EmbeddingDriftWatchError):
+    """Raised when two sets of vectors cannot be meaningfully compared."""
