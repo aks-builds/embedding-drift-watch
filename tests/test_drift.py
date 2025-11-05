@@ -24,3 +24,14 @@ def test_cosine_distance_zero_vector_returns_one():
     a = np.zeros(3)
     b = np.array([1.0, 2.0, 3.0])
     assert cosine_distance(a, b) == 1.0
+
+
+from embedding_drift_watch.drift import cosine_distance_matrix
+
+
+def test_cosine_distance_matrix_matches_pairwise():
+    vectors = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
+    matrix = cosine_distance_matrix(vectors)
+    for i in range(3):
+        for j in range(3):
+            assert np.isclose(matrix[i, j], cosine_distance(vectors[i], vectors[j]), atol=1e-8)
