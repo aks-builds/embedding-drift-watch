@@ -21,3 +21,24 @@ def cosine_distance_matrix(vectors: np.ndarray) -> np.ndarray:
     unit = vectors / safe_norms
     sims = unit @ unit.T
     return 1.0 - sims
+
+
+def top_k_neighbors(vectors: np.ndarray, k: int) -> list[set[int]]:
+    """Indices of the top-k nearest neighbors (by cosine distance) per row."""
+    if k <= 0:
+        raise DriftComparisonError("k must be positive")
+    dist = cosine_distance_matrix(vectors)
+    n = dist.shape[0]
+    k = min(k, n - 1)
+    neighbors = []
+    for i in range(n):
+        row = dist[i].copy()
+        row[i] = np.inf
+        idx = np.argsort(row)[:k]
+        neighbors.append(set(idx.tolist()))
+    return neighbors
+
+
+def jaccard_similarity(a: set, b: set) -> float:
+    union = a | b
+    return len(a & b) / len(union)
