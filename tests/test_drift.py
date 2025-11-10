@@ -35,3 +35,20 @@ def test_cosine_distance_matrix_matches_pairwise():
     for i in range(3):
         for j in range(3):
             assert np.isclose(matrix[i, j], cosine_distance(vectors[i], vectors[j]), atol=1e-8)
+
+
+from embedding_drift_watch.drift import jaccard_similarity, top_k_neighbors
+
+
+def test_top_k_neighbors_finds_closest():
+    vectors = np.array([[1.0, 0.0], [0.99, 0.01], [-1.0, 0.0]])
+    neighbors = top_k_neighbors(vectors, k=1)
+    assert neighbors[0] == {1}
+
+
+def test_jaccard_similarity_identical_sets():
+    assert jaccard_similarity({1, 2}, {1, 2}) == 1.0
+
+
+def test_jaccard_similarity_disjoint_sets():
+    assert jaccard_similarity({1}, {2}) == 0.0
