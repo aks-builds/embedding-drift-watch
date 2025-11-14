@@ -42,3 +42,13 @@ def top_k_neighbors(vectors: np.ndarray, k: int) -> list[set[int]]:
 def jaccard_similarity(a: set, b: set) -> float:
     union = a | b
     return len(a & b) / len(union)
+
+
+def nn_stability(old_vectors: np.ndarray, new_vectors: np.ndarray, k: int = 5) -> float:
+    """Average Jaccard similarity of each doc's top-k neighbor set, old vs new."""
+    if old_vectors.shape != new_vectors.shape:
+        raise DriftComparisonError("baseline and new vectors must have the same shape")
+    old_neighbors = top_k_neighbors(old_vectors, k)
+    new_neighbors = top_k_neighbors(new_vectors, k)
+    scores = [jaccard_similarity(o, n) for o, n in zip(old_neighbors, new_neighbors)]
+    return float(np.mean(scores)) if scores else 1.0
