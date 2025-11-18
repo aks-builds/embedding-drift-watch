@@ -51,3 +51,10 @@ class BaselineStore:
         store = cls(meta["doc_ids"], vectors, provenance)
         store.created_at = meta.get("created_at", store.created_at)
         return store
+
+    def export_csv(self, path: str | Path) -> None:
+        """Export a lightweight, human-readable summary of the baseline."""
+        lines = ["doc_id,model_name,model_version,preprocessing_hash"]
+        for doc_id, prov in zip(self.doc_ids, self.provenance):
+            lines.append(f"{doc_id},{prov.model_name},{prov.model_version},{prov.preprocessing_hash}")
+        Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
