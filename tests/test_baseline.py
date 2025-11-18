@@ -51,3 +51,13 @@ def test_load_handles_missing_created_at(tmp_path):
 
     loaded = BaselineStore.load(tmp_path / "baseline")
     assert loaded.doc_ids == ["a"]
+
+
+def test_export_csv_writes_header_and_rows(tmp_path):
+    prov = [Provenance.create(EmbedderConfig(name="m", version="1"), ChunkConfig(), "text")]
+    store = BaselineStore(["a"], np.ones((1, 4)), prov)
+    csv_path = tmp_path / "baseline.csv"
+    store.export_csv(csv_path)
+    lines = csv_path.read_text().splitlines()
+    assert lines[0] == "doc_id,model_name,model_version,preprocessing_hash"
+    assert lines[1].startswith("a,m,1,")
