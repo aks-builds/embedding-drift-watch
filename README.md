@@ -64,3 +64,16 @@ Try it:
 ```bash
 python examples/run_example.py
 ```
+
+## Inspecting a baseline
+
+`BaselineStore.export_csv` writes a small CSV summary (doc id, embedder
+name/version, preprocessing hash) so a baseline can be inspected without
+writing any code:
+
+```python
+from embedding_drift_watch.baseline import BaselineStore
+
+store = BaselineStore.load("baseline")
+store.export_csv("baseline.csv")
+```
