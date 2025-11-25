@@ -22,3 +22,6 @@ All notable changes to this project are documented in this file.
   directory of `.txt` files or a `.jsonl` file.
 - `BaselineStore` for saving/loading canary vectors and provenance to disk.
 - `examples/` with a small runnable canary set.
+- Drift metrics: `cosine_distance`, `cosine_distance_matrix`,
+  `top_k_neighbors`, `jaccard_similarity`, `nn_stability`.
+- `BaselineStore.export_csv` for human-readable baseline inspection.
