@@ -60,3 +60,7 @@ from embedding_drift_watch.drift import nn_stability
 def test_nn_stability_identical_vectors_is_one():
     vectors = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [-1.0, -1.0]])
     assert nn_stability(vectors, vectors, k=1) == 1.0
+
+
+def test_jaccard_similarity_both_empty_is_one():
+    assert jaccard_similarity(set(), set()) == 1.0
