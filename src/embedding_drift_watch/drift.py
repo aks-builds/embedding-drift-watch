@@ -40,7 +40,11 @@ def top_k_neighbors(vectors: np.ndarray, k: int) -> list[set[int]]:
 
 
 def jaccard_similarity(a: set, b: set) -> float:
+    if not a and not b:
+        return 1.0
     union = a | b
+    if not union:
+        return 1.0
     return len(a & b) / len(union)
 
 
