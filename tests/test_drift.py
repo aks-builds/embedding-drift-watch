@@ -64,3 +64,15 @@ def test_nn_stability_identical_vectors_is_one():
 
 def test_jaccard_similarity_both_empty_is_one():
     assert jaccard_similarity(set(), set()) == 1.0
+
+
+import pytest
+
+from embedding_drift_watch.exceptions import DriftComparisonError
+
+
+def test_nn_stability_shape_mismatch_raises():
+    a = np.zeros((2, 3))
+    b = np.zeros((3, 3))
+    with pytest.raises(DriftComparisonError):
+        nn_stability(a, b)
