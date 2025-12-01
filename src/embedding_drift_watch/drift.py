@@ -56,3 +56,31 @@ def nn_stability(old_vectors: np.ndarray, new_vectors: np.ndarray, k: int = 5) -
     new_neighbors = top_k_neighbors(new_vectors, k)
     scores = [jaccard_similarity(o, n) for o, n in zip(old_neighbors, new_neighbors)]
     return float(np.mean(scores)) if scores else 1.0
+
+
+from dataclasses import dataclass, field
+
+
+@dataclass
+class DriftReport:
+    doc_ids: list[str]
+    per_doc_distance: list[float]
+    nn_stability_score: float
+    mean_distance: float = field(init=False)
+    median_distance: float = field(init=False)
+    status: str = field(init=False)
+
+    WARN_THRESHOLD = 0.15
+    CRITICAL_THRESHOLD = 0.35
+
+    def __post_init__(self) -> None:
+        self.mean_distance = float(np.mean(self.per_doc_distance)) if self.per_doc_distance else 0.0
+        self.median_distance = float(np.median(self.per_doc_distance)) if self.per_doc_distance else 0.0
+        self.status = self._classify()
+
+    def _classify(self) -> str:
+        if self.mean_distance >= self.CRITICAL_THRESHOLD or self.nn_stability_score < 0.5:
+            return "critical"
+        if self.mean_distance >= self.WARN_THRESHOLD or self.nn_stability_score < 0.8:
+            return "warn"
+        return "ok"
