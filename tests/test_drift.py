@@ -76,3 +76,21 @@ def test_nn_stability_shape_mismatch_raises():
     b = np.zeros((3, 3))
     with pytest.raises(DriftComparisonError):
         nn_stability(a, b)
+
+
+from embedding_drift_watch.drift import DriftReport
+
+
+def test_drift_report_classifies_ok():
+    report = DriftReport(doc_ids=["a"], per_doc_distance=[0.01], nn_stability_score=1.0)
+    assert report.status == "ok"
+
+
+def test_drift_report_classifies_critical_on_high_distance():
+    report = DriftReport(doc_ids=["a"], per_doc_distance=[0.5], nn_stability_score=1.0)
+    assert report.status == "critical"
+
+
+def test_drift_report_classifies_critical_on_low_stability():
+    report = DriftReport(doc_ids=["a"], per_doc_distance=[0.0], nn_stability_score=0.2)
+    assert report.status == "critical"
