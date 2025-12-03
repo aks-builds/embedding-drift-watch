@@ -84,3 +84,18 @@ class DriftReport:
         if self.mean_distance >= self.WARN_THRESHOLD or self.nn_stability_score < 0.8:
             return "warn"
         return "ok"
+
+
+def compare_to_baseline(
+    doc_ids: list[str],
+    baseline_vectors: np.ndarray,
+    new_vectors: np.ndarray,
+    k: int = 5,
+) -> DriftReport:
+    if baseline_vectors.shape != new_vectors.shape:
+        raise DriftComparisonError(
+            f"shape mismatch: baseline {baseline_vectors.shape} vs new {new_vectors.shape}"
+        )
+    per_doc = [cosine_distance(baseline_vectors[i], new_vectors[i]) for i in range(len(doc_ids))]
+    stability = nn_stability(baseline_vectors, new_vectors, k=k)
+    return DriftReport(doc_ids=doc_ids, per_doc_distance=per_doc, nn_stability_score=stability)
