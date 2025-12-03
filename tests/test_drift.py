@@ -94,3 +94,17 @@ def test_drift_report_classifies_critical_on_high_distance():
 def test_drift_report_classifies_critical_on_low_stability():
     report = DriftReport(doc_ids=["a"], per_doc_distance=[0.0], nn_stability_score=0.2)
     assert report.status == "critical"
+
+
+from embedding_drift_watch.drift import compare_to_baseline
+
+
+def test_compare_to_baseline_end_to_end_no_drift():
+    vectors = np.array([[1.0, 0.0], [0.0, 1.0]])
+    report = compare_to_baseline(["a", "b"], vectors, vectors)
+    assert report.status == "ok"
+
+
+def test_compare_to_baseline_shape_mismatch_raises():
+    with pytest.raises(DriftComparisonError):
+        compare_to_baseline(["a"], np.zeros((1, 2)), np.zeros((1, 3)))
