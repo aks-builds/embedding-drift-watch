@@ -108,3 +108,13 @@ def test_compare_to_baseline_end_to_end_no_drift():
 def test_compare_to_baseline_shape_mismatch_raises():
     with pytest.raises(DriftComparisonError):
         compare_to_baseline(["a"], np.zeros((1, 2)), np.zeros((1, 3)))
+
+
+def test_drift_score_is_zero_for_no_drift():
+    report = DriftReport(doc_ids=["a"], per_doc_distance=[0.0], nn_stability_score=1.0)
+    assert report.drift_score == 0.0
+
+
+def test_drift_score_is_bounded_0_to_100():
+    report = DriftReport(doc_ids=["a"], per_doc_distance=[5.0], nn_stability_score=0.0)
+    assert 0.0 <= report.drift_score <= 100.0
