@@ -78,6 +78,13 @@ class DriftReport:
         self.median_distance = float(np.median(self.per_doc_distance)) if self.per_doc_distance else 0.0
         self.status = self._classify()
 
+    @property
+    def drift_score(self) -> float:
+        """Aggregate 0-100 score: 0 = no drift, 100 = maximal drift."""
+        distance_component = min(self.mean_distance / self.CRITICAL_THRESHOLD, 1.0)
+        stability_component = 1.0 - self.nn_stability_score
+        return round(100 * (0.5 * distance_component + 0.5 * stability_component), 2)
+
     def _classify(self) -> str:
         if self.mean_distance >= self.CRITICAL_THRESHOLD or self.nn_stability_score < 0.5:
             return "critical"
