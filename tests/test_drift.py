@@ -118,3 +118,12 @@ def test_drift_score_is_zero_for_no_drift():
 def test_drift_score_is_bounded_0_to_100():
     report = DriftReport(doc_ids=["a"], per_doc_distance=[5.0], nn_stability_score=0.0)
     assert 0.0 <= report.drift_score <= 100.0
+
+
+import json
+
+
+def test_drift_report_to_dict_is_json_serializable():
+    report = DriftReport(doc_ids=["a"], per_doc_distance=[0.02], nn_stability_score=0.9)
+    payload = json.dumps(report.to_dict())
+    assert "drift_score" in payload
