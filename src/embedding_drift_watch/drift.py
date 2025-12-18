@@ -92,6 +92,16 @@ class DriftReport:
             return "warn"
         return "ok"
 
+    def to_dict(self) -> dict:
+        return {
+            "status": self.status,
+            "mean_distance": self.mean_distance,
+            "median_distance": self.median_distance,
+            "nn_stability_score": self.nn_stability_score,
+            "drift_score": self.drift_score,
+            "per_doc_distance": dict(zip(self.doc_ids, self.per_doc_distance)),
+        }
+
 
 def compare_to_baseline(
     doc_ids: list[str],
