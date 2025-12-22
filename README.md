@@ -77,3 +77,13 @@ from embedding_drift_watch.baseline import BaselineStore
 store = BaselineStore.load("baseline")
 store.export_csv("baseline.csv")
 ```
+
+
+## Drift metrics
+
+For each canary document, `compare_to_baseline` computes the cosine
+distance between its baseline vector and its freshly re-embedded vector,
+and combines that with `nn_stability` - the average Jaccard similarity of
+each document's top-k nearest neighbors, baseline vs fresh. A `DriftReport`
+aggregates both signals into a `status` (`ok` / `warn` / `critical`) and a
+single `drift_score` between 0 and 100.
