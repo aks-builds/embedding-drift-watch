@@ -25,3 +25,6 @@ All notable changes to this project are documented in this file.
 - Drift metrics: `cosine_distance`, `cosine_distance_matrix`,
   `top_k_neighbors`, `jaccard_similarity`, `nn_stability`.
 - `BaselineStore.export_csv` for human-readable baseline inspection.
+- `DriftReport` (mean/median distance, nn stability, status, drift_score)
+  and `compare_to_baseline`.
+- CI workflow running pytest on every push and pull request.
