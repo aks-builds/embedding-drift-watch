@@ -127,3 +127,10 @@ def test_drift_report_to_dict_is_json_serializable():
     report = DriftReport(doc_ids=["a"], per_doc_distance=[0.02], nn_stability_score=0.9)
     payload = json.dumps(report.to_dict())
     assert "drift_score" in payload
+
+
+def test_compare_to_baseline_detects_drift_when_vectors_diverge():
+    baseline = np.array([[1.0, 0.0], [0.0, 1.0]])
+    drifted = np.array([[0.0, 1.0], [1.0, 0.0]])
+    report = compare_to_baseline(["a", "b"], baseline, drifted, k=1)
+    assert report.status in ("warn", "critical")
