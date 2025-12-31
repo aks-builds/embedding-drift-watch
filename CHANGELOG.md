@@ -28,3 +28,6 @@ All notable changes to this project are documented in this file.
 - `DriftReport` (mean/median distance, nn stability, status, drift_score)
   and `compare_to_baseline`.
 - CI workflow running pytest on every push and pull request.
+
+### Notes
+- Closing out 2025 with baseline storage, drift metrics and CI in place.
