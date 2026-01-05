@@ -1,0 +1,79 @@
+"""Command-line interface for embedding-drift-watch."""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from .baseline import BaselineStore
+from .canary import CanarySet
+from .chunking import ChunkConfig, chunk_text
+from .embedder import EmbedderConfig, HashingEmbedder
+from .exceptions import EmbeddingDriftWatchError
+from .provenance import Provenance
+
+
+def _load_canary(canary_path: str) -> CanarySet:
+    path = Path(canary_path)
+    if path.is_dir():
+        return CanarySet.from_directory(path)
+    return CanarySet.from_jsonl(path)
+
+
+def _embed_canary_set(canary: CanarySet, embedder: HashingEmbedder, chunk_config: ChunkConfig):
+    doc_ids = []
+    vectors = []
+    provenance = []
+    for doc in canary:
+        chunks = chunk_text(doc.text, chunk_config) or [doc.text]
+        chunk_vectors = embedder.embed_many(chunks)
+        pooled = chunk_vectors.mean(axis=0)
+        doc_ids.append(doc.doc_id)
+        vectors.append(pooled)
+        provenance.append(Provenance.create(embedder.config, chunk_config, chunks[0]))
+    return doc_ids, np.vstack(vectors), provenance
+
+
+def cmd_init_baseline(args: argparse.Namespace) -> int:
+    canary = _load_canary(args.canary)
+    embedder = HashingEmbedder(EmbedderConfig(dims=args.dims, ngram_size=args.ngram_size))
+    chunk_config = ChunkConfig(size=args.chunk_size, overlap=args.chunk_overlap)
+    doc_ids, vectors, provenance = _embed_canary_set(canary, embedder, chunk_config)
+    store = BaselineStore(doc_ids, vectors, provenance)
+    store.save(args.baseline)
+    print(f"Saved baseline for {len(doc_ids)} canary docs to {args.baseline}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="edw", description="Detect embedding drift in RAG pipelines.")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--canary", required=True, help="Directory of .txt files or a .jsonl file")
+    common.add_argument("--baseline", required=True, help="Baseline directory")
+    common.add_argument("--dims", type=int, default=256)
+    common.add_argument("--ngram-size", type=int, default=3)
+    common.add_argument("--chunk-size", type=int, default=200)
+    common.add_argument("--chunk-overlap", type=int, default=0)
+
+    init_p = sub.add_parser("init-baseline", parents=[common], help="Create a new baseline")
+    init_p.set_defaults(func=cmd_init_baseline)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return args.func(args)
+    except EmbeddingDriftWatchError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
