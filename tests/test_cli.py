@@ -11,3 +11,7 @@ def test_init_baseline_creates_baseline_dir(tmp_path):
 
     assert exit_code == 0
     assert (baseline_dir / "vectors.npy").exists()
+
+
+def test_main_is_importable_and_callable():
+    assert callable(main)
