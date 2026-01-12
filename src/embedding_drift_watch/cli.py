@@ -47,6 +47,24 @@ def cmd_init_baseline(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_check(args: argparse.Namespace) -> int:
+    from .drift import compare_to_baseline
+
+    store = BaselineStore.load(args.baseline)
+    canary = _load_canary(args.canary)
+    embedder = HashingEmbedder(EmbedderConfig(dims=args.dims, ngram_size=args.ngram_size))
+    chunk_config = ChunkConfig(size=args.chunk_size, overlap=args.chunk_overlap)
+    doc_ids, vectors, _ = _embed_canary_set(canary, embedder, chunk_config)
+
+    report = compare_to_baseline(store.doc_ids, store.vectors, vectors)
+
+    print(f"status: {report.status}")
+    print(f"drift_score: {report.drift_score}")
+    print(f"mean_distance: {report.mean_distance:.4f}")
+    print(f"nn_stability_score: {report.nn_stability_score:.4f}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="edw", description="Detect embedding drift in RAG pipelines.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -61,6 +79,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     init_p = sub.add_parser("init-baseline", parents=[common], help="Create a new baseline")
     init_p.set_defaults(func=cmd_init_baseline)
+
+    check_p = sub.add_parser("check", parents=[common], help="Compare canary docs to the baseline")
+    check_p.set_defaults(func=cmd_check)
 
     return parser
 
