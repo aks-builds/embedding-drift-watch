@@ -15,3 +15,21 @@ def test_init_baseline_creates_baseline_dir(tmp_path):
 
 def test_main_is_importable_and_callable():
     assert callable(main)
+
+
+def _init_and_check(tmp_path, canary_texts):
+    canary_dir = tmp_path / "canary"
+    canary_dir.mkdir()
+    for i, text in enumerate(canary_texts):
+        (canary_dir / f"doc{i}.txt").write_text(text)
+    baseline_dir = tmp_path / "baseline"
+    main(["init-baseline", "--canary", str(canary_dir), "--baseline", str(baseline_dir)])
+    return canary_dir, baseline_dir
+
+
+def test_check_reports_ok_status_when_nothing_changed(tmp_path, capsys):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document", "beta document"])
+    exit_code = main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir)])
+    out = capsys.readouterr().out
+    assert exit_code == 0
+    assert "status: ok" in out
