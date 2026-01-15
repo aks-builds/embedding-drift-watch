@@ -62,7 +62,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     print(f"drift_score: {report.drift_score}")
     print(f"mean_distance: {report.mean_distance:.4f}")
     print(f"nn_stability_score: {report.nn_stability_score:.4f}")
-    return 0
+    return 0 if report.status == "ok" else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
