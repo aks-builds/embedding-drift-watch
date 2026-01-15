@@ -33,3 +33,19 @@ def test_check_reports_ok_status_when_nothing_changed(tmp_path, capsys):
     out = capsys.readouterr().out
     assert exit_code == 0
     assert "status: ok" in out
+
+
+def test_check_exit_code_nonzero_when_embedder_version_changes(tmp_path):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document about vectors and search"])
+    exit_code = main(
+        [
+            "check",
+            "--canary",
+            str(canary_dir),
+            "--baseline",
+            str(baseline_dir),
+            "--dims",
+            "8",
+        ]
+    )
+    assert exit_code == 1
