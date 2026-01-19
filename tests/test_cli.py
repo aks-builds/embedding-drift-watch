@@ -49,3 +49,14 @@ def test_check_exit_code_nonzero_when_embedder_version_changes(tmp_path):
         ]
     )
     assert exit_code == 1
+
+
+import json as _json
+
+
+def test_check_json_output_is_valid_json(tmp_path, capsys):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--output", "json"])
+    out = capsys.readouterr().out
+    payload = _json.loads(out)
+    assert "drift_score" in payload
