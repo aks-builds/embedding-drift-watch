@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -58,10 +59,13 @@ def cmd_check(args: argparse.Namespace) -> int:
 
     report = compare_to_baseline(store.doc_ids, store.vectors, vectors)
 
-    print(f"status: {report.status}")
-    print(f"drift_score: {report.drift_score}")
-    print(f"mean_distance: {report.mean_distance:.4f}")
-    print(f"nn_stability_score: {report.nn_stability_score:.4f}")
+    if args.output == "json":
+        print(json.dumps(report.to_dict(), indent=2))
+    else:
+        print(f"status: {report.status}")
+        print(f"drift_score: {report.drift_score}")
+        print(f"mean_distance: {report.mean_distance:.4f}")
+        print(f"nn_stability_score: {report.nn_stability_score:.4f}")
     return 0 if report.status == "ok" else 1
 
 
@@ -81,6 +85,7 @@ def build_parser() -> argparse.ArgumentParser:
     init_p.set_defaults(func=cmd_init_baseline)
 
     check_p = sub.add_parser("check", parents=[common], help="Compare canary docs to the baseline")
+    check_p.add_argument("--output", choices=["text", "json"], default="text")
     check_p.set_defaults(func=cmd_check)
 
     return parser
