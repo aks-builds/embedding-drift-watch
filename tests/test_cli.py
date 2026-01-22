@@ -60,3 +60,10 @@ def test_check_json_output_is_valid_json(tmp_path, capsys):
     out = capsys.readouterr().out
     payload = _json.loads(out)
     assert "drift_score" in payload
+
+
+def test_check_score_only_prints_number(tmp_path, capsys):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--score-only"])
+    out = capsys.readouterr().out.strip()
+    float(out)  # should not raise
