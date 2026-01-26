@@ -87,3 +87,17 @@ and combines that with `nn_stability` - the average Jaccard similarity of
 each document's top-k nearest neighbors, baseline vs fresh. A `DriftReport`
 aggregates both signals into a `status` (`ok` / `warn` / `critical`) and a
 single `drift_score` between 0 and 100.
+
+
+## CLI usage
+
+```bash
+pip install -e .
+
+edw init-baseline --canary examples/canary --baseline baseline/
+edw check --canary examples/canary --baseline baseline/
+edw check --canary examples/canary --baseline baseline/ --output json
+```
+
+`edw check` exits with status code `1` when drift is detected (`warn` or
+`critical`), which makes it easy to wire into CI as a re-embedding gate.
