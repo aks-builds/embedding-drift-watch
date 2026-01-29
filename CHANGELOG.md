@@ -29,5 +29,9 @@ All notable changes to this project are documented in this file.
   and `compare_to_baseline`.
 - CI workflow running pytest on every push and pull request.
 
+### Added (CLI)
+- `edw` console entry point with `init-baseline` and `check` subcommands.
+- `--output json` and `--score-only` flags on `check`.
+
 ### Notes
 - Closing out 2025 with baseline storage, drift metrics and CI in place.
