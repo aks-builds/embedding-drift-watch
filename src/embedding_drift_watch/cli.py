@@ -20,7 +20,11 @@ def _load_canary(canary_path: str) -> CanarySet:
     path = Path(canary_path)
     if path.is_dir():
         return CanarySet.from_directory(path)
-    return CanarySet.from_jsonl(path)
+    if path.is_file():
+        return CanarySet.from_jsonl(path)
+    from .exceptions import CanarySetError
+
+    raise CanarySetError(f"canary path not found: {path}")
 
 
 def _embed_canary_set(canary: CanarySet, embedder: HashingEmbedder, chunk_config: ChunkConfig):
