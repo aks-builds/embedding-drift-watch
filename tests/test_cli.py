@@ -67,3 +67,10 @@ def test_check_score_only_prints_number(tmp_path, capsys):
     main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--score-only"])
     out = capsys.readouterr().out.strip()
     float(out)  # should not raise
+
+
+def test_missing_canary_path_returns_error_exit_code(tmp_path):
+    exit_code = main(
+        ["init-baseline", "--canary", str(tmp_path / "nope"), "--baseline", str(tmp_path / "baseline")]
+    )
+    assert exit_code == 2
