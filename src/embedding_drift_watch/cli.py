@@ -75,6 +75,10 @@ def cmd_check(args: argparse.Namespace) -> int:
     return 0 if report.status == "ok" else 1
 
 
+def cmd_update_baseline(args: argparse.Namespace) -> int:
+    return cmd_init_baseline(args)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="edw", description="Detect embedding drift in RAG pipelines.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -89,6 +93,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     init_p = sub.add_parser("init-baseline", parents=[common], help="Create a new baseline")
     init_p.set_defaults(func=cmd_init_baseline)
+
+    update_p = sub.add_parser("update-baseline", parents=[common], help="Overwrite an existing baseline")
+    update_p.set_defaults(func=cmd_update_baseline)
 
     check_p = sub.add_parser("check", parents=[common], help="Compare canary docs to the baseline")
     check_p.add_argument("--output", choices=["text", "json"], default="text")
