@@ -74,3 +74,15 @@ def test_missing_canary_path_returns_error_exit_code(tmp_path):
         ["init-baseline", "--canary", str(tmp_path / "nope"), "--baseline", str(tmp_path / "baseline")]
     )
     assert exit_code == 2
+
+
+def test_update_baseline_overwrites_existing_baseline(tmp_path):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    exit_code = main(
+        ["update-baseline", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--dims", "8"]
+    )
+    assert exit_code == 0
+    from embedding_drift_watch.baseline import BaselineStore
+
+    store = BaselineStore.load(baseline_dir)
+    assert store.vectors.shape[1] == 8
