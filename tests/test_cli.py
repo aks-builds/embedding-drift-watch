@@ -86,3 +86,13 @@ def test_update_baseline_overwrites_existing_baseline(tmp_path):
 
     store = BaselineStore.load(baseline_dir)
     assert store.vectors.shape[1] == 8
+
+
+def test_check_top_k_flag_is_accepted(tmp_path):
+    canary_dir, baseline_dir = _init_and_check(
+        tmp_path, ["alpha document", "beta document", "gamma document"]
+    )
+    exit_code = main(
+        ["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--top-k", "1"]
+    )
+    assert exit_code == 0
