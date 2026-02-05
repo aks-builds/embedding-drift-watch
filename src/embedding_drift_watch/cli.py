@@ -61,7 +61,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     chunk_config = ChunkConfig(size=args.chunk_size, overlap=args.chunk_overlap)
     doc_ids, vectors, _ = _embed_canary_set(canary, embedder, chunk_config)
 
-    report = compare_to_baseline(store.doc_ids, store.vectors, vectors)
+    report = compare_to_baseline(store.doc_ids, store.vectors, vectors, k=args.top_k)
 
     if args.score_only:
         print(report.drift_score)
@@ -99,6 +99,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     check_p = sub.add_parser("check", parents=[common], help="Compare canary docs to the baseline")
     check_p.add_argument("--output", choices=["text", "json"], default="text")
+    check_p.add_argument("--top-k", type=int, default=5)
     check_p.add_argument("--score-only", action="store_true")
     check_p.set_defaults(func=cmd_check)
 
