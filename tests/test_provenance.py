@@ -31,3 +31,20 @@ def test_provenance_roundtrip():
     original = Provenance.create(EmbedderConfig(), ChunkConfig(), "text")
     restored = Provenance.from_dict(original.to_dict())
     assert restored == original
+
+
+from embedding_drift_watch.provenance import diff_provenance
+
+
+def test_diff_provenance_detects_model_version_change():
+    old = Provenance.create(EmbedderConfig(version="1"), ChunkConfig(), "text")
+    new = Provenance.create(EmbedderConfig(version="2"), ChunkConfig(), "text")
+    reasons = diff_provenance(old, new)
+    assert any("model version changed" in r for r in reasons)
+
+
+def test_diff_provenance_detects_chunk_config_change():
+    old = Provenance.create(EmbedderConfig(), ChunkConfig(size=100), "text")
+    new = Provenance.create(EmbedderConfig(), ChunkConfig(size=200), "text")
+    reasons = diff_provenance(old, new)
+    assert any("chunk config changed" in r for r in reasons)
