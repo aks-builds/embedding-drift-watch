@@ -56,3 +56,21 @@ class Provenance:
             chunk_config=data["chunk_config"],
             created_at=data.get("created_at", 0.0),
         )
+
+
+def diff_provenance(old: Provenance, new: Provenance) -> list[str]:
+    """Return human-readable reasons two provenance records differ.
+
+    Timestamp differences alone are not reported, since ``created_at``
+    always differs between two runs and is not itself a cause of drift.
+    """
+    reasons = []
+    if old.model_name != new.model_name:
+        reasons.append(f"model changed: {old.model_name} -> {new.model_name}")
+    if old.model_version != new.model_version:
+        reasons.append(f"model version changed: {old.model_version} -> {new.model_version}")
+    if old.chunk_config != new.chunk_config:
+        reasons.append(f"chunk config changed: {old.chunk_config} -> {new.chunk_config}")
+    if old.preprocessing_hash != new.preprocessing_hash:
+        reasons.append("source text/preprocessing changed")
+    return reasons
