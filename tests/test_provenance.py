@@ -48,3 +48,15 @@ def test_diff_provenance_detects_chunk_config_change():
     new = Provenance.create(EmbedderConfig(), ChunkConfig(size=200), "text")
     reasons = diff_provenance(old, new)
     assert any("chunk config changed" in r for r in reasons)
+
+
+def test_diff_provenance_ignores_timestamp_only_difference():
+    old = Provenance.create(EmbedderConfig(), ChunkConfig(), "text")
+    new = Provenance(
+        model_name=old.model_name,
+        model_version=old.model_version,
+        preprocessing_hash=old.preprocessing_hash,
+        chunk_config=old.chunk_config,
+        created_at=old.created_at + 1000,
+    )
+    assert diff_provenance(old, new) == []
