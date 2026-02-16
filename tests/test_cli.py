@@ -96,3 +96,11 @@ def test_check_top_k_flag_is_accepted(tmp_path):
         ["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--top-k", "1"]
     )
     assert exit_code == 0
+
+
+def test_verbose_flag_does_not_crash(tmp_path):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    exit_code = main(
+        ["--verbose", "check", "--canary", str(canary_dir), "--baseline", str(baseline_dir)]
+    )
+    assert exit_code == 0
