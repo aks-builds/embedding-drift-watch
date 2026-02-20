@@ -101,3 +101,18 @@ edw check --canary examples/canary --baseline baseline/ --output json
 
 `edw check` exits with status code `1` when drift is detected (`warn` or
 `critical`), which makes it easy to wire into CI as a re-embedding gate.
+
+
+## Tracing the cause of drift
+
+`diff_provenance` compares two provenance records and explains what
+actually changed - a new embedder version, a different chunk config, or
+just different source text - so a `warn`/`critical` status is not a dead
+end:
+
+```python
+from embedding_drift_watch.provenance import diff_provenance
+
+print(diff_provenance(old_record, new_record))
+# ["model version changed: 1 -> 2"]
+```
