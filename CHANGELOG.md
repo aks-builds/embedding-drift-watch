@@ -32,6 +32,9 @@ All notable changes to this project are documented in this file.
 ### Added (CLI)
 - `edw` console entry point with `init-baseline` and `check` subcommands.
 - `--output json` and `--score-only` flags on `check`.
+- `update-baseline` subcommand and `--top-k`/`--verbose` flags.
+- `diff_provenance` to explain what changed between two provenance
+  records.
 
 ### Notes
 - Closing out 2025 with baseline storage, drift metrics and CI in place.
