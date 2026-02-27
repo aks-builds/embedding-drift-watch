@@ -1,5 +1,7 @@
 # embedding-drift-watch
 
+_Version 0.1.0_
+
 A small CLI/library for detecting embedding drift in RAG pipelines.
 
 ## The problem
