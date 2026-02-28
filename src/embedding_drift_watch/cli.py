@@ -62,6 +62,9 @@ def cmd_check(args: argparse.Namespace) -> int:
     chunk_config = ChunkConfig(size=args.chunk_size, overlap=args.chunk_overlap)
     doc_ids, vectors, _ = _embed_canary_set(canary, embedder, chunk_config)
 
+    if doc_ids != store.doc_ids:
+        print("warning: canary doc ids differ from baseline doc ids", file=sys.stderr)
+
     report = compare_to_baseline(store.doc_ids, store.vectors, vectors, k=args.top_k)
 
     if args.score_only:
