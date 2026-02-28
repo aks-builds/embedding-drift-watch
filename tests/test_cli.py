@@ -104,3 +104,11 @@ def test_verbose_flag_does_not_crash(tmp_path):
         ["--verbose", "check", "--canary", str(canary_dir), "--baseline", str(baseline_dir)]
     )
     assert exit_code == 0
+
+
+def test_check_warns_when_doc_ids_differ(tmp_path, capsys):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    (canary_dir / "extra.txt").write_text("a brand new canary document")
+    main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir)])
+    err = capsys.readouterr().err
+    assert "differ from baseline" in err
