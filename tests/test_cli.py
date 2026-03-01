@@ -44,8 +44,8 @@ def test_check_exit_code_nonzero_when_embedder_version_changes(tmp_path):
             str(canary_dir),
             "--baseline",
             str(baseline_dir),
-            "--dims",
-            "8",
+            "--ngram-size",
+            "1",
         ]
     )
     assert exit_code == 1
@@ -56,6 +56,7 @@ import json as _json
 
 def test_check_json_output_is_valid_json(tmp_path, capsys):
     canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    capsys.readouterr()  # discard init-baseline output
     main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--output", "json"])
     out = capsys.readouterr().out
     payload = _json.loads(out)
@@ -64,6 +65,7 @@ def test_check_json_output_is_valid_json(tmp_path, capsys):
 
 def test_check_score_only_prints_number(tmp_path, capsys):
     canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    capsys.readouterr()  # discard init-baseline output
     main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--score-only"])
     out = capsys.readouterr().out.strip()
     float(out)  # should not raise
