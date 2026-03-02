@@ -47,3 +47,10 @@ def test_chunk_text_word_unit():
 def test_chunk_text_shorter_than_size_returns_single_chunk():
     chunks = chunk_text("hi", ChunkConfig(size=10))
     assert chunks == ["hi"]
+
+
+def test_chunk_text_with_overlap_does_not_duplicate_trailing_chunk():
+    text = "abcdefghij"  # length 10
+    chunks = chunk_text(text, ChunkConfig(size=4, overlap=2, unit="char"))
+    assert len(chunks) == 4
+    assert chunks[-1] == "ghij"

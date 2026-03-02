@@ -52,4 +52,6 @@ def chunk_text(text: str, config: ChunkConfig | None = None) -> list[str]:
             continue
         chunk = " ".join(piece) if config.unit == "word" else "".join(piece)
         chunks.append(chunk)
+        if start + config.size >= len(tokens):
+            break
     return chunks
