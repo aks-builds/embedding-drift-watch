@@ -83,3 +83,10 @@ def test_embed_nonempty_text_is_unit_length():
     embedder = HashingEmbedder(EmbedderConfig())
     vec = embedder.embed("canary document about retrieval")
     assert np.isclose(np.linalg.norm(vec), 1.0)
+
+
+def test_embedder_config_supports_custom_name_and_version():
+    config = EmbedderConfig(name="custom-hasher", version="7")
+    embedder = HashingEmbedder(config)
+    assert embedder.config.name == "custom-hasher"
+    assert embedder.config.version == "7"
