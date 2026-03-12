@@ -118,3 +118,12 @@ from embedding_drift_watch.provenance import diff_provenance
 print(diff_provenance(old_record, new_record))
 # ["model version changed: 1 -> 2"]
 ```
+
+
+## Configuration
+
+- `EmbedderConfig(dims, ngram_size, name, version)` controls the embedding
+  space. Changing any of these changes the vectors produced, and is
+  recorded in each vector's provenance.
+- `ChunkConfig(size, overlap, unit)` controls how documents are split
+  before embedding. `unit` is `"char"` or `"word"`.
