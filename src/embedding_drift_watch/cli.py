@@ -5,6 +5,7 @@ import argparse
 import json
 import logging
 import sys
+import tomllib
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,28 @@ from .chunking import ChunkConfig, chunk_text
 from .embedder import EmbedderConfig, HashingEmbedder
 from .exceptions import EmbeddingDriftWatchError
 from .provenance import Provenance
+
+
+def _load_config_file(config_path: str) -> dict:
+    from .exceptions import ConfigError
+
+    path = Path(config_path)
+    if not path.is_file():
+        raise ConfigError(f"config file not found: {path}")
+    try:
+        with path.open("rb") as f:
+            return tomllib.load(f)
+    except tomllib.TOMLDecodeError as exc:
+        raise ConfigError(f"invalid config file {path}: {exc}") from exc
+
+
+def _apply_config_defaults(args: argparse.Namespace) -> None:
+    if not getattr(args, "config", None):
+        return
+    config = _load_config_file(args.config)
+    for key in ("dims", "ngram_size", "chunk_size", "chunk_overlap"):
+        if key in config:
+            setattr(args, key, config[key])
 
 
 def _load_canary(canary_path: str) -> CanarySet:
@@ -95,6 +118,7 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--ngram-size", type=int, default=3)
     common.add_argument("--chunk-size", type=int, default=200)
     common.add_argument("--chunk-overlap", type=int, default=0)
+    common.add_argument("--config", default=None, help="TOML file overriding the flags above")
 
     init_p = sub.add_parser("init-baseline", parents=[common], help="Create a new baseline")
     init_p.set_defaults(func=cmd_init_baseline)
@@ -117,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     if getattr(args, "verbose", False):
         logging.basicConfig(level=logging.DEBUG)
     try:
+        _apply_config_defaults(args)
         return args.func(args)
     except EmbeddingDriftWatchError as exc:
         print(f"error: {exc}", file=sys.stderr)
