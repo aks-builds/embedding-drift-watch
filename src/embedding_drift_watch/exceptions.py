@@ -15,3 +15,7 @@ class BaselineError(EmbeddingDriftWatchError):
 
 class DriftComparisonError(EmbeddingDriftWatchError):
     """Raised when two sets of vectors cannot be meaningfully compared."""
+
+
+class ConfigError(EmbeddingDriftWatchError):
+    """Raised when a CLI config file is invalid."""
