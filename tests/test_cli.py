@@ -114,3 +114,29 @@ def test_check_warns_when_doc_ids_differ(tmp_path, capsys):
     main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir)])
     err = capsys.readouterr().err
     assert "differ from baseline" in err
+
+
+def test_config_file_overrides_dims(tmp_path):
+    canary_dir = tmp_path / "canary"
+    canary_dir.mkdir()
+    (canary_dir / "doc.txt").write_text("hello world")
+    baseline_dir = tmp_path / "baseline"
+    config_path = tmp_path / "config.toml"
+    config_path.write_text("dims = 32\n")
+
+    main(
+        [
+            "init-baseline",
+            "--canary",
+            str(canary_dir),
+            "--baseline",
+            str(baseline_dir),
+            "--config",
+            str(config_path),
+        ]
+    )
+
+    from embedding_drift_watch.baseline import BaselineStore
+
+    store = BaselineStore.load(baseline_dir)
+    assert store.vectors.shape[1] == 32
