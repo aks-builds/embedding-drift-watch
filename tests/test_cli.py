@@ -140,3 +140,29 @@ def test_config_file_overrides_dims(tmp_path):
 
     store = BaselineStore.load(baseline_dir)
     assert store.vectors.shape[1] == 32
+
+
+def test_config_file_with_partial_keys_falls_back_to_defaults(tmp_path):
+    canary_dir = tmp_path / "canary"
+    canary_dir.mkdir()
+    (canary_dir / "doc.txt").write_text("hello world")
+    baseline_dir = tmp_path / "baseline"
+    config_path = tmp_path / "config.toml"
+    config_path.write_text("ngram_size = 2\n")  # dims intentionally omitted
+
+    main(
+        [
+            "init-baseline",
+            "--canary",
+            str(canary_dir),
+            "--baseline",
+            str(baseline_dir),
+            "--config",
+            str(config_path),
+        ]
+    )
+
+    from embedding_drift_watch.baseline import BaselineStore
+
+    store = BaselineStore.load(baseline_dir)
+    assert store.vectors.shape[1] == 256  # default dims preserved
