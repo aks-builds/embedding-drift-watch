@@ -36,6 +36,9 @@ def _apply_config_defaults(args: argparse.Namespace) -> None:
         return
     config = _load_config_file(args.config)
     for key in ("dims", "ngram_size", "chunk_size", "chunk_overlap"):
+        # Missing keys simply fall back to whatever argparse already set
+        # (its own --flag value or default), so a partial config file is
+        # always safe to pass.
         if key in config:
             setattr(args, key, config[key])
 
