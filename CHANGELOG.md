@@ -36,5 +36,13 @@ All notable changes to this project are documented in this file.
 - `diff_provenance` to explain what changed between two provenance
   records.
 
+### Added (config)
+- `--config` TOML file support on all CLI subcommands, overriding
+  `--dims`/`--ngram-size`/`--chunk-size`/`--chunk-overlap`.
+
+### Fixed
+- `chunk_text` no longer emits a duplicate trailing chunk when
+  `overlap > 0`.
+
 ### Notes
 - Closing out 2025 with baseline storage, drift metrics and CI in place.
