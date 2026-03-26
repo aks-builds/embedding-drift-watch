@@ -60,3 +60,10 @@ def test_diff_provenance_ignores_timestamp_only_difference():
         created_at=old.created_at + 1000,
     )
     assert diff_provenance(old, new) == []
+
+
+def test_diff_provenance_reports_multiple_simultaneous_changes():
+    old = Provenance.create(EmbedderConfig(version="1"), ChunkConfig(size=100), "text a")
+    new = Provenance.create(EmbedderConfig(version="2"), ChunkConfig(size=200), "text b")
+    reasons = diff_provenance(old, new)
+    assert len(reasons) == 3
