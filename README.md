@@ -127,3 +127,16 @@ print(diff_provenance(old_record, new_record))
   recorded in each vector's provenance.
 - `ChunkConfig(size, overlap, unit)` controls how documents are split
   before embedding. `unit` is `"char"` or `"word"`.
+
+
+## FAQ
+
+**Does this need internet access or an API key?** No. `HashingEmbedder`
+is a deterministic, offline hashing-trick vectorizer, so every command in
+this README runs without any network calls.
+
+**Can I use a real embedding model instead?** Yes - anything that can
+produce a numpy vector for a string can be dropped in as a replacement
+for `HashingEmbedder`; the rest of the pipeline (chunking, provenance,
+baseline storage, drift comparison) does not depend on how vectors are
+produced.
