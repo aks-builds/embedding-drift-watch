@@ -19,6 +19,10 @@ from .provenance import Provenance
 
 
 def _load_config_file(config_path: str) -> dict:
+    """Read a TOML file of CLI defaults.
+
+    Raises ``ConfigError`` if the file is missing or cannot be parsed.
+    """
     from .exceptions import ConfigError
 
     path = Path(config_path)
