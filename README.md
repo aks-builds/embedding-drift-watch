@@ -140,3 +140,23 @@ produce a numpy vector for a string can be dropped in as a replacement
 for `HashingEmbedder`; the rest of the pipeline (chunking, provenance,
 baseline storage, drift comparison) does not depend on how vectors are
 produced.
+
+
+## Architecture
+
+```
+canary docs --chunk_text--> chunks --HashingEmbedder--> vectors
+                                              |
+                                              v
+                                   Provenance.create (per chunk)
+                                              |
+                                              v
+                                    BaselineStore.save (first run)
+                                              |
+                          (later run) --------+
+                                              v
+                                    BaselineStore.load
+                                              |
+                                              v
+                         compare_to_baseline --> DriftReport
+```
