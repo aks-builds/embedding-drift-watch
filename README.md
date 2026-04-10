@@ -160,3 +160,10 @@ canary docs --chunk_text--> chunks --HashingEmbedder--> vectors
                                               v
                          compare_to_baseline --> DriftReport
 ```
+
+
+Simulate drift end-to-end:
+
+```bash
+python examples/simulate_drift.py
+```
