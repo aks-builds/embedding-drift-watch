@@ -44,5 +44,9 @@ All notable changes to this project are documented in this file.
 - `chunk_text` no longer emits a duplicate trailing chunk when
   `overlap > 0`.
 
+### Added (docs)
+- README FAQ, ASCII architecture diagram, and `examples/simulate_drift.py`
+  demonstrating an end-to-end drift scenario.
+
 ### Notes
 - Closing out 2025 with baseline storage, drift metrics and CI in place.
