@@ -102,6 +102,11 @@ class DriftReport:
             "per_doc_distance": dict(zip(self.doc_ids, self.per_doc_distance)),
         }
 
+    def worst_offenders(self, n: int = 3) -> list[tuple[str, float]]:
+        """The n canary docs with the largest baseline-vs-fresh distance."""
+        pairs = sorted(zip(self.doc_ids, self.per_doc_distance), key=lambda p: p[1], reverse=True)
+        return pairs[:n]
+
 
 def compare_to_baseline(
     doc_ids: list[str],
