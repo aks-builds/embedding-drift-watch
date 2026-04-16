@@ -134,3 +134,9 @@ def test_compare_to_baseline_detects_drift_when_vectors_diverge():
     drifted = np.array([[0.0, 1.0], [1.0, 0.0]])
     report = compare_to_baseline(["a", "b"], baseline, drifted, k=1)
     assert report.status in ("warn", "critical")
+
+
+def test_worst_offenders_returns_highest_distance_first():
+    report = DriftReport(doc_ids=["a", "b", "c"], per_doc_distance=[0.1, 0.9, 0.5], nn_stability_score=1.0)
+    top = report.worst_offenders(n=2)
+    assert top == [("b", 0.9), ("c", 0.5)]
