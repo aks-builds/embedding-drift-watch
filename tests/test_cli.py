@@ -166,3 +166,11 @@ def test_config_file_with_partial_keys_falls_back_to_defaults(tmp_path):
 
     store = BaselineStore.load(baseline_dir)
     assert store.vectors.shape[1] == 256  # default dims preserved
+
+
+def test_check_summary_flag_lists_worst_offenders(tmp_path, capsys):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document", "beta document"])
+    capsys.readouterr()
+    main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--summary"])
+    out = capsys.readouterr().out
+    assert "worst offenders:" in out
