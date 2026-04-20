@@ -106,6 +106,10 @@ def cmd_check(args: argparse.Namespace) -> int:
         print(f"drift_score: {report.drift_score}")
         print(f"mean_distance: {report.mean_distance:.4f}")
         print(f"nn_stability_score: {report.nn_stability_score:.4f}")
+        if args.summary:
+            print("worst offenders:")
+            for doc_id, distance in report.worst_offenders():
+                print(f"  {doc_id}: {distance:.4f}")
     return 0 if report.status == "ok" else 1
 
 
@@ -137,6 +141,7 @@ def build_parser() -> argparse.ArgumentParser:
     check_p.add_argument("--output", choices=["text", "json"], default="text")
     check_p.add_argument("--top-k", type=int, default=5)
     check_p.add_argument("--score-only", action="store_true")
+    check_p.add_argument("--summary", action="store_true", help="Print the worst-drifted canary docs")
     check_p.set_defaults(func=cmd_check)
 
     return parser
