@@ -140,3 +140,9 @@ def test_worst_offenders_returns_highest_distance_first():
     report = DriftReport(doc_ids=["a", "b", "c"], per_doc_distance=[0.1, 0.9, 0.5], nn_stability_score=1.0)
     top = report.worst_offenders(n=2)
     assert top == [("b", 0.9), ("c", 0.5)]
+
+
+def test_worst_offenders_with_single_doc():
+    report = DriftReport(doc_ids=["only"], per_doc_distance=[0.2], nn_stability_score=1.0)
+    assert report.worst_offenders() == [("only", 0.2)]
+    assert report.mean_distance == report.median_distance == 0.2
