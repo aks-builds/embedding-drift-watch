@@ -59,5 +59,6 @@ def test_export_csv_writes_header_and_rows(tmp_path):
     csv_path = tmp_path / "baseline.csv"
     store.export_csv(csv_path)
     lines = csv_path.read_text().splitlines()
-    assert lines[0] == "doc_id,model_name,model_version,preprocessing_hash"
-    assert lines[1].startswith("a,m,1,")
+    assert lines[0] == "# 1 canary docs"
+    assert lines[1] == "doc_id,model_name,model_version,preprocessing_hash"
+    assert lines[2].startswith("a,m,1,")
