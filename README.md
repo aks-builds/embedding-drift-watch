@@ -80,6 +80,9 @@ store = BaselineStore.load("baseline")
 store.export_csv("baseline.csv")
 ```
 
+The first line is a `# N canary docs` comment, followed by a normal CSV
+header and one row per canary document.
+
 
 ## Drift metrics
 
