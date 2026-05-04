@@ -65,15 +65,25 @@ class HashingEmbedder:
 
     def __init__(self, config: EmbedderConfig | None = None):
         self.config = config or EmbedderConfig()
+        self._cache: dict[str, np.ndarray] = {}
 
     def embed(self, text: str) -> np.ndarray:
-        """Embed a single piece of text into a vector."""
+        """Embed a single piece of text into a vector.
+
+        Results are cached per instance, since the same canary text is
+        often re-embedded many times across repeated ``check`` runs.
+        """
+        cached = self._cache.get(text)
+        if cached is not None:
+            return cached
         vec = np.zeros(self.config.dims, dtype=np.float64)
         ngrams = _char_ngrams(text, self.config.ngram_size)
         for gram in ngrams:
             idx = _hash_to_index(gram, self.config.dims)
             vec[idx] += _hash_sign(gram)
-        return normalize(vec)
+        result = normalize(vec)
+        self._cache[text] = result
+        return result
 
     def embed_many(self, texts: list[str]) -> np.ndarray:
         """Embed a list of texts, returning a (len(texts), dims) matrix."""
