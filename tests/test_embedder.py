@@ -90,3 +90,10 @@ def test_embedder_config_supports_custom_name_and_version():
     embedder = HashingEmbedder(config)
     assert embedder.config.name == "custom-hasher"
     assert embedder.config.version == "7"
+
+
+def test_embed_uses_cache_for_repeated_text():
+    embedder = HashingEmbedder(EmbedderConfig(dims=16))
+    first = embedder.embed("repeated text")
+    second = embedder.embed("repeated text")
+    assert first is second
