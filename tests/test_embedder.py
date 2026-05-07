@@ -97,3 +97,11 @@ def test_embed_uses_cache_for_repeated_text():
     first = embedder.embed("repeated text")
     second = embedder.embed("repeated text")
     assert first is second
+
+
+def test_cache_is_isolated_between_embedder_instances():
+    a = HashingEmbedder(EmbedderConfig(dims=16))
+    b = HashingEmbedder(EmbedderConfig(dims=16, ngram_size=1))
+    a.embed("shared text")
+    b.embed("shared text")
+    assert not (a.embed("shared text") == b.embed("shared text")).all()
