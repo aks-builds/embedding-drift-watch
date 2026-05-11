@@ -23,6 +23,7 @@ edw = "embedding_drift_watch.cli:main"
 
 [project.optional-dependencies]
 test = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
 
 [project.urls]
 Homepage = "https://github.com/aks-builds/embedding-drift-watch"
