@@ -63,8 +63,9 @@ class EmbedderConfig:
 class HashingEmbedder:
     """A deterministic char-ngram hashing-trick vectorizer."""
 
-    def __init__(self, config: EmbedderConfig | None = None):
+    def __init__(self, config: EmbedderConfig | None = None, use_cache: bool = True):
         self.config = config or EmbedderConfig()
+        self._use_cache = use_cache
         self._cache: dict[str, np.ndarray] = {}
 
     def embed(self, text: str) -> np.ndarray:
@@ -73,17 +74,22 @@ class HashingEmbedder:
         Results are cached per instance, since the same canary text is
         often re-embedded many times across repeated ``check`` runs.
         """
+        if not self._use_cache:
+            return self._compute(text)
         cached = self._cache.get(text)
         if cached is not None:
             return cached
+        result = self._compute(text)
+        self._cache[text] = result
+        return result
+
+    def _compute(self, text: str) -> np.ndarray:
         vec = np.zeros(self.config.dims, dtype=np.float64)
         ngrams = _char_ngrams(text, self.config.ngram_size)
         for gram in ngrams:
             idx = _hash_to_index(gram, self.config.dims)
             vec[idx] += _hash_sign(gram)
-        result = normalize(vec)
-        self._cache[text] = result
-        return result
+        return normalize(vec)
 
     def embed_many(self, texts: list[str]) -> np.ndarray:
         """Embed a list of texts, returning a (len(texts), dims) matrix."""
