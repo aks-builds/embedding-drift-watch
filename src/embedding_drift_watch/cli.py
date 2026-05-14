@@ -74,7 +74,10 @@ def _embed_canary_set(canary: CanarySet, embedder: HashingEmbedder, chunk_config
 
 def cmd_init_baseline(args: argparse.Namespace) -> int:
     canary = _load_canary(args.canary)
-    embedder = HashingEmbedder(EmbedderConfig(dims=args.dims, ngram_size=args.ngram_size))
+    embedder = HashingEmbedder(
+        EmbedderConfig(dims=args.dims, ngram_size=args.ngram_size),
+        use_cache=not args.no_cache,
+    )
     chunk_config = ChunkConfig(size=args.chunk_size, overlap=args.chunk_overlap)
     doc_ids, vectors, provenance = _embed_canary_set(canary, embedder, chunk_config)
     store = BaselineStore(doc_ids, vectors, provenance)
@@ -88,7 +91,10 @@ def cmd_check(args: argparse.Namespace) -> int:
 
     store = BaselineStore.load(args.baseline)
     canary = _load_canary(args.canary)
-    embedder = HashingEmbedder(EmbedderConfig(dims=args.dims, ngram_size=args.ngram_size))
+    embedder = HashingEmbedder(
+        EmbedderConfig(dims=args.dims, ngram_size=args.ngram_size),
+        use_cache=not args.no_cache,
+    )
     chunk_config = ChunkConfig(size=args.chunk_size, overlap=args.chunk_overlap)
     doc_ids, vectors, _ = _embed_canary_set(canary, embedder, chunk_config)
 
@@ -130,6 +136,7 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--chunk-size", type=int, default=200)
     common.add_argument("--chunk-overlap", type=int, default=0)
     common.add_argument("--config", default=None, help="TOML file overriding the flags above")
+    common.add_argument("--no-cache", action="store_true", help="Disable per-run embedding cache")
 
     init_p = sub.add_parser("init-baseline", parents=[common], help="Create a new baseline")
     init_p.set_defaults(func=cmd_init_baseline)
