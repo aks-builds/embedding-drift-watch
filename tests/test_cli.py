@@ -174,3 +174,11 @@ def test_check_summary_flag_lists_worst_offenders(tmp_path, capsys):
     main(["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--summary"])
     out = capsys.readouterr().out
     assert "worst offenders:" in out
+
+
+def test_no_cache_flag_is_accepted(tmp_path):
+    canary_dir, baseline_dir = _init_and_check(tmp_path, ["alpha document"])
+    exit_code = main(
+        ["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--no-cache"]
+    )
+    assert exit_code == 0
