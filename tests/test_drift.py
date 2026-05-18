@@ -146,3 +146,17 @@ def test_worst_offenders_with_single_doc():
     report = DriftReport(doc_ids=["only"], per_doc_distance=[0.2], nn_stability_score=1.0)
     assert report.worst_offenders() == [("only", 0.2)]
     assert report.mean_distance == report.median_distance == 0.2
+
+
+from embedding_drift_watch.drift import euclidean_distance
+
+
+def test_euclidean_distance_identical_vectors_is_zero():
+    v = np.array([1.0, 2.0, 3.0])
+    assert euclidean_distance(v, v) == 0.0
+
+
+def test_euclidean_distance_is_symmetric():
+    a = np.array([0.0, 0.0])
+    b = np.array([3.0, 4.0])
+    assert euclidean_distance(a, b) == euclidean_distance(b, a) == 5.0
