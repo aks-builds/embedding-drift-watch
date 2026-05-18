@@ -14,6 +14,11 @@ def cosine_distance(a: np.ndarray, b: np.ndarray) -> float:
     return float(1.0 - np.dot(a, b) / (na * nb))
 
 
+def euclidean_distance(a: np.ndarray, b: np.ndarray) -> float:
+    """Plain Euclidean distance between two vectors."""
+    return float(np.linalg.norm(a - b))
+
+
 def cosine_distance_matrix(vectors: np.ndarray) -> np.ndarray:
     """Pairwise cosine distance matrix, vectorized."""
     norms = np.linalg.norm(vectors, axis=1, keepdims=True)
