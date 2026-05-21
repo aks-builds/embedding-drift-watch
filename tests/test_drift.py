@@ -160,3 +160,15 @@ def test_euclidean_distance_is_symmetric():
     a = np.array([0.0, 0.0])
     b = np.array([3.0, 4.0])
     assert euclidean_distance(a, b) == euclidean_distance(b, a) == 5.0
+
+
+def test_compare_to_baseline_euclidean_metric():
+    baseline = np.array([[0.0, 0.0]])
+    new = np.array([[3.0, 4.0]])
+    report = compare_to_baseline(["a"], baseline, new, k=1, metric="euclidean")
+    assert report.per_doc_distance == [5.0]
+
+
+def test_compare_to_baseline_rejects_unknown_metric():
+    with pytest.raises(DriftComparisonError):
+        compare_to_baseline(["a"], np.zeros((1, 2)), np.zeros((1, 2)), metric="manhattan")
