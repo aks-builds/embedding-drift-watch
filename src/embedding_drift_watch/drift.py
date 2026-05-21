@@ -113,16 +113,23 @@ class DriftReport:
         return pairs[:n]
 
 
+_METRICS = {"cosine": cosine_distance, "euclidean": euclidean_distance}
+
+
 def compare_to_baseline(
     doc_ids: list[str],
     baseline_vectors: np.ndarray,
     new_vectors: np.ndarray,
     k: int = 5,
+    metric: str = "cosine",
 ) -> DriftReport:
     if baseline_vectors.shape != new_vectors.shape:
         raise DriftComparisonError(
             f"shape mismatch: baseline {baseline_vectors.shape} vs new {new_vectors.shape}"
         )
-    per_doc = [cosine_distance(baseline_vectors[i], new_vectors[i]) for i in range(len(doc_ids))]
+    if metric not in _METRICS:
+        raise DriftComparisonError(f"unknown metric: {metric!r}")
+    distance_fn = _METRICS[metric]
+    per_doc = [distance_fn(baseline_vectors[i], new_vectors[i]) for i in range(len(doc_ids))]
     stability = nn_stability(baseline_vectors, new_vectors, k=k)
     return DriftReport(doc_ids=doc_ids, per_doc_distance=per_doc, nn_stability_score=stability)
