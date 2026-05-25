@@ -170,3 +170,15 @@ Simulate drift end-to-end:
 ```bash
 python examples/simulate_drift.py
 ```
+
+
+## Performance and metric choice
+
+`HashingEmbedder` caches per-instance results, so repeated `check` runs
+against the same canary text avoid recomputing hashes. Pass
+`use_cache=False` (or `--no-cache` on the CLI) to disable this if you are
+benchmarking raw embedding throughput.
+
+`compare_to_baseline(..., metric="cosine" | "euclidean")` selects the
+per-document distance metric; cosine distance (the default) is scale
+invariant, while Euclidean distance also reflects magnitude changes.
