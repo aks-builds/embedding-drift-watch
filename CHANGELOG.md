@@ -48,5 +48,11 @@ All notable changes to this project are documented in this file.
 - README FAQ, ASCII architecture diagram, and `examples/simulate_drift.py`
   demonstrating an end-to-end drift scenario.
 
+### Added (performance)
+- Per-instance embedding cache on `HashingEmbedder`, with `--no-cache` to
+  disable it.
+- `euclidean_distance` and a `metric` parameter on `compare_to_baseline`.
+- CI now runs across Python 3.9-3.12.
+
 ### Notes
 - Closing out 2025 with baseline storage, drift metrics and CI in place.
