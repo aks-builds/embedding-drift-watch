@@ -2,6 +2,22 @@
 
 _Version 0.2.0_
 
+## Contents
+
+- [The problem](#the-problem)
+- [The solution](#the-solution)
+- [Embedding without a network call](#embedding-without-a-network-call)
+- [Provenance](#provenance)
+- [Canary documents](#canary-documents)
+- [Inspecting a baseline](#inspecting-a-baseline)
+- [Drift metrics](#drift-metrics)
+- [CLI usage](#cli-usage)
+- [Tracing the cause of drift](#tracing-the-cause-of-drift)
+- [Configuration](#configuration)
+- [FAQ](#faq)
+- [Architecture](#architecture)
+- [Performance and metric choice](#performance-and-metric-choice)
+
 A small CLI/library for detecting embedding drift in RAG pipelines.
 
 ## The problem
