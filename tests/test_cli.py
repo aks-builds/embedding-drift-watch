@@ -182,3 +182,15 @@ def test_no_cache_flag_is_accepted(tmp_path):
         ["check", "--canary", str(canary_dir), "--baseline", str(baseline_dir), "--no-cache"]
     )
     assert exit_code == 0
+
+
+def test_check_missing_baseline_gives_clear_error(tmp_path, capsys):
+    canary_dir = tmp_path / "canary"
+    canary_dir.mkdir()
+    (canary_dir / "doc.txt").write_text("hello")
+    exit_code = main(
+        ["check", "--canary", str(canary_dir), "--baseline", str(tmp_path / "does-not-exist")]
+    )
+    err = capsys.readouterr().err
+    assert exit_code == 2
+    assert "no baseline found" in err
