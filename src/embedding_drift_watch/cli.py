@@ -163,6 +163,9 @@ def main(argv: list[str] | None = None) -> int:
         _apply_config_defaults(args)
         return args.func(args)
     except EmbeddingDriftWatchError as exc:
+        # Every subcommand error surfaces here with exit code 2, so callers
+        # can distinguish "drift detected" (1) from "something is broken"
+        # (2) without inspecting stderr text.
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
