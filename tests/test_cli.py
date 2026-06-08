@@ -194,3 +194,12 @@ def test_check_missing_baseline_gives_clear_error(tmp_path, capsys):
     err = capsys.readouterr().err
     assert exit_code == 2
     assert "no baseline found" in err
+
+
+def test_init_baseline_missing_canary_dir_gives_clear_error(tmp_path, capsys):
+    exit_code = main(
+        ["init-baseline", "--canary", str(tmp_path / "missing"), "--baseline", str(tmp_path / "b")]
+    )
+    err = capsys.readouterr().err
+    assert exit_code == 2
+    assert "canary path not found" in err
