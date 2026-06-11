@@ -28,7 +28,7 @@ def cosine_distance_matrix(vectors: np.ndarray) -> np.ndarray:
     return 1.0 - sims
 
 
-def top_k_neighbors(vectors: np.ndarray, k: int) -> list[set[int]]:
+def top_k_neighbors(vectors: np.ndarray, k: int) -> "list[set[int]]":
     """Indices of the top-k nearest neighbors (by cosine distance) per row."""
     if k <= 0:
         raise DriftComparisonError("k must be positive")
@@ -44,7 +44,7 @@ def top_k_neighbors(vectors: np.ndarray, k: int) -> list[set[int]]:
     return neighbors
 
 
-def jaccard_similarity(a: set, b: set) -> float:
+def jaccard_similarity(a: "set[int]", b: "set[int]") -> float:
     if not a and not b:
         return 1.0
     union = a | b
