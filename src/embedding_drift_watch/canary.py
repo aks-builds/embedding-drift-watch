@@ -52,5 +52,5 @@ class CanarySet:
     def __len__(self) -> int:
         return len(self.docs)
 
-    def __iter__(self):
+    def __iter__(self) -> "iter[CanaryDoc]":
         return iter(self.docs)
