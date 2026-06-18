@@ -67,3 +67,8 @@ def test_diff_provenance_reports_multiple_simultaneous_changes():
     new = Provenance.create(EmbedderConfig(version="2"), ChunkConfig(size=200), "text b")
     reasons = diff_provenance(old, new)
     assert len(reasons) == 3
+
+
+def test_diff_provenance_no_changes_returns_empty_list():
+    prov = Provenance.create(EmbedderConfig(), ChunkConfig(), "same text")
+    assert diff_provenance(prov, prov) == []
