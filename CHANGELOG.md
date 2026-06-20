@@ -54,5 +54,11 @@ All notable changes to this project are documented in this file.
 - `euclidean_distance` and a `metric` parameter on `compare_to_baseline`.
 - CI now runs across Python 3.9-3.12.
 
+### Added (polish)
+- README table of contents.
+- mypy configuration and tightened type hints across `drift.py` and
+  `canary.py`.
+- Clearer CLI error messages for missing baselines/canary paths.
+
 ### Notes
 - Closing out 2025 with baseline storage, drift metrics and CI in place.
