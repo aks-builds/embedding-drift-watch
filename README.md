@@ -198,3 +198,10 @@ benchmarking raw embedding throughput.
 `compare_to_baseline(..., metric="cosine" | "euclidean")` selects the
 per-document distance metric; cosine distance (the default) is scale
 invariant, while Euclidean distance also reflects magnitude changes.
+
+
+## Contributing
+
+This is a small, deliberately self-contained project (stdlib + numpy
+only). Issues and pull requests are welcome - please include a test for
+any behavior change, and run `pytest -q` before opening a PR.
