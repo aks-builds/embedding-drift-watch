@@ -18,8 +18,20 @@ def time_embedding(n: int = 2000, use_cache: bool = False) -> float:
 
 
 def main() -> None:
-    elapsed = time_embedding()
-    print(f"embedded 2000 texts in {elapsed:.3f}s ({2000 / elapsed:.0f} texts/sec)")
+    cached = time_embedding(use_cache=True)
+    uncached = time_embedding(use_cache=False)
+    print(f"cache warm:  {2000 / cached:.0f} texts/sec")
+    print(f"cache cold:  {2000 / uncached:.0f} texts/sec")
+
+    try:
+        import matplotlib.pyplot as plt
+
+        plt.bar(["cached", "uncached"], [2000 / cached, 2000 / uncached])
+        plt.ylabel("texts/sec")
+        plt.savefig("benchmark.png")
+        print("wrote benchmark.png")
+    except ImportError:
+        pass
 
 
 if __name__ == "__main__":
