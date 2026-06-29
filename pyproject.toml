@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "embedding-drift-watch"
-version = "0.2.0"
+version = "0.3.0"
 description = "Detect embedding drift in RAG pipelines using canary documents and provenance-tracked baselines."
 readme = "README.md"
 requires-python = ">=3.9"
