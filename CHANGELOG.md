@@ -62,3 +62,6 @@ All notable changes to this project are documented in this file.
 
 ### Notes
 - Closing out 2025 with baseline storage, drift metrics and CI in place.
+
+### Notes
+- 0.3.0: caching, config files, type hints, CI matrix and a benchmark script.
