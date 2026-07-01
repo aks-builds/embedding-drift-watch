@@ -205,3 +205,8 @@ invariant, while Euclidean distance also reflects magnitude changes.
 This is a small, deliberately self-contained project (stdlib + numpy
 only). Issues and pull requests are welcome - please include a test for
 any behavior change, and run `pytest -q` before opening a PR.
+
+
+## Tags
+
+`python` `rag` `embeddings` `drift-detection` `vector-search` `mlops` `llm-tooling`
