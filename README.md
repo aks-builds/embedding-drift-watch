@@ -20,6 +20,14 @@ _Version 0.3.0_
 
 A small CLI/library for detecting embedding drift in RAG pipelines.
 
+## Installation
+
+```bash
+git clone https://github.com/aks-builds/embedding-drift-watch
+cd embedding-drift-watch
+pip install -e ".[test]"
+```
+
 ## The problem
 
 Retrieval-augmented generation systems index a corpus once with a
