@@ -65,3 +65,9 @@ All notable changes to this project are documented in this file.
 
 ### Notes
 - 0.3.0: caching, config files, type hints, CI matrix and a benchmark script.
+
+
+### Added (v1.0 prep)
+- End-to-end integration tests covering the full init-baseline / check /
+  update-baseline flow.
+- README installation section, tags, and a full CLI walkthrough.
