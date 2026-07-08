@@ -131,6 +131,22 @@ edw check --canary examples/canary --baseline baseline/ --output json
 `edw check` exits with status code `1` when drift is detected (`warn` or
 `critical`), which makes it easy to wire into CI as a re-embedding gate.
 
+A full walkthrough, start to finish:
+
+```bash
+pip install -e .
+
+# 1. Create a baseline the first time you index your corpus.
+edw init-baseline --canary examples/canary --baseline baseline/
+
+# 2. Later - after a model upgrade, a re-chunk, or just on a schedule -
+#    check whether the canaries have drifted.
+edw check --canary examples/canary --baseline baseline/ --summary
+
+# 3. If the check says re-embedding is warranted, refresh the baseline.
+edw update-baseline --canary examples/canary --baseline baseline/
+```
+
 
 ## Tracing the cause of drift
 
