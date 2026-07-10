@@ -1,6 +1,6 @@
 # embedding-drift-watch
 
-_Version 0.3.0_
+_Version 1.0.0_
 
 ## Contents
 
