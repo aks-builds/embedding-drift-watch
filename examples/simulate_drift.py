@@ -2,6 +2,10 @@
 freshly created baseline.
 
 Run with:  python examples/simulate_drift.py
+
+This mirrors what ``edw check`` does against a real, saved baseline; this
+script just keeps everything in memory so it can run without touching
+disk.
 """
 from pathlib import Path
 
