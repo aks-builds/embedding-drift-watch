@@ -172,3 +172,10 @@ def test_compare_to_baseline_euclidean_metric():
 def test_compare_to_baseline_rejects_unknown_metric():
     with pytest.raises(DriftComparisonError):
         compare_to_baseline(["a"], np.zeros((1, 2)), np.zeros((1, 2)), metric="manhattan")
+
+
+def test_cosine_distance_never_returns_negative_zero_for_identical_vectors():
+    v = np.array([1e-3, 2e-3, -5e-4, 7e-4])
+    distance = cosine_distance(v, v)
+    assert distance == 0.0
+    assert not (distance == 0.0 and str(distance) == "-0.0")

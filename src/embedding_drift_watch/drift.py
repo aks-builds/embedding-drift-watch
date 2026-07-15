@@ -11,7 +11,11 @@ def cosine_distance(a: np.ndarray, b: np.ndarray) -> float:
     na, nb = np.linalg.norm(a), np.linalg.norm(b)
     if na == 0 or nb == 0:
         return 1.0
-    return float(1.0 - np.dot(a, b) / (na * nb))
+    distance = 1.0 - np.dot(a, b) / (na * nb)
+    # Floating-point rounding can push an identical pair's cosine
+    # similarity a hair above 1.0 (e.g. 1.0000000000000002), which would
+    # otherwise surface as a confusing "-0.0" distance.
+    return float(min(max(distance, 0.0), 2.0))
 
 
 def euclidean_distance(a: np.ndarray, b: np.ndarray) -> float:
