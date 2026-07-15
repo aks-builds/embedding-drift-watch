@@ -128,6 +128,11 @@ edw check --canary examples/canary --baseline baseline/
 edw check --canary examples/canary --baseline baseline/ --output json
 ```
 
+Real output from the two commands above, run against the sample canary
+set in `examples/canary/`:
+
+![edw init-baseline followed by edw check --summary, showing status: ok](docs/cli-demo.png)
+
 `edw check` exits with status code `1` when drift is detected (`warn` or
 `critical`), which makes it easy to wire into CI as a re-embedding gate.
 
