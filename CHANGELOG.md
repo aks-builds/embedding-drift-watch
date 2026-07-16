@@ -71,3 +71,6 @@ All notable changes to this project are documented in this file.
 - End-to-end integration tests covering the full init-baseline / check /
   update-baseline flow.
 - README installation section, tags, and a full CLI walkthrough.
+
+### Notes
+- 1.0.0: stable CLI surface (init-baseline / check / update-baseline), README screenshot, and end-to-end integration tests.
