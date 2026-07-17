@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    branches: ['__never__']  # forces GitHub to index this workflow on first push
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump type
+        required: true
+        type: choice
+        options: [prerelease, patch, minor, major]
+        default: patch
+      preid:
+        description: Pre-release ID (only for prerelease)
+        required: false
+        default: beta
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.APPROVER_PAT }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install -e ".[test]"
+      - run: pytest -q
+
+      - name: Set git identity
+        run: |
+          git config user.name "aks-builds"
+          git config user.email "its.aks@outlook.com"
+
+      - name: Bump version
+        id: bump
+        run: |
+          python - "${{ inputs.bump }}" "${{ inputs.preid }}" <<'PYEOF'
+          import re, sys
+          bump, preid = sys.argv[1], sys.argv[2]
+          path = "pyproject.toml"
+          text = open(path).read()
+          current = re.search(r'^version = "([^"]+)"', text, re.M).group(1)
+          base, _, pre = current.partition("-")
+          major, minor, patch = (int(x) for x in base.split("."))
+          if bump == "major":
+              major, minor, patch = major + 1, 0, 0
+          elif bump == "minor":
+              minor, patch = minor + 1, 0
+          elif bump == "patch":
+              patch += 1
+          elif bump == "prerelease":
+              if pre.startswith(preid + "."):
+                  n = int(pre.split(".")[1]) + 1
+              else:
+                  n = 0
+              new_version = f"{major}.{minor}.{patch}-{preid}.{n}"
+          if bump != "prerelease":
+              new_version = f"{major}.{minor}.{patch}"
+          text = re.sub(r'^version = "[^"]+"', f'version = "{new_version}"', text, count=1, flags=re.M)
+          open(path, "w").write(text)
+          with open("version_out.txt", "w") as f:
+              f.write(new_version)
+          PYEOF
+          echo "version=$(cat version_out.txt)" >> "$GITHUB_OUTPUT"
+          rm -f version_out.txt
+
+      - name: Roll CHANGELOG
+        run: |
+          DATE=$(date +%Y-%m-%d)
+          VERSION="${{ steps.bump.outputs.version }}"
+          sed -i "s/## \[Unreleased\]/## [Unreleased]\n\n## [${VERSION}] - ${DATE}/" CHANGELOG.md
+
+      - name: Push release branch and open PR
+        run: |
+          BRANCH="release/v${{ steps.bump.outputs.version }}"
+          git checkout -b "$BRANCH"
+          git add pyproject.toml CHANGELOG.md
+          git commit -m "release: v${{ steps.bump.outputs.version }}"
+          git push origin "$BRANCH"
+          gh pr create \
+            --title "release: v${{ steps.bump.outputs.version }}" \
+            --body "Automated release bump to v${{ steps.bump.outputs.version }}" \
+            --base master \
+            --head "$BRANCH"
+          gh pr merge --auto --squash
+        env:
+          GH_TOKEN: ${{ secrets.APPROVER_PAT }}
