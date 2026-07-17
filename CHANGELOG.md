@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-07-17
+
 ### Added
 - Project scaffolding: package layout, license, pytest configuration.
 - `ChunkConfig` and `chunk_text` for splitting documents into overlapping
