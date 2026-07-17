@@ -4,6 +4,7 @@ _Version 1.0.0_
 
 ## Contents
 
+- [Installation](#installation)
 - [The problem](#the-problem)
 - [The solution](#the-solution)
 - [Embedding without a network call](#embedding-without-a-network-call)
@@ -17,6 +18,8 @@ _Version 1.0.0_
 - [FAQ](#faq)
 - [Architecture](#architecture)
 - [Performance and metric choice](#performance-and-metric-choice)
+- [Contributing](#contributing)
+- [Tags](#tags)
 
 A small CLI/library for detecting embedding drift in RAG pipelines.
 
