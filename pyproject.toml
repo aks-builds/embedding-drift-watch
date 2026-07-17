@@ -16,7 +16,10 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-dependencies = ["numpy>=1.23"]
+dependencies = [
+    "numpy>=1.23",
+    "tomli>=2.0; python_version < '3.11'",
+]
 
 [project.scripts]
 edw = "embedding_drift_watch.cli:main"
