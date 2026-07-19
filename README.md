@@ -34,6 +34,8 @@
 - [FAQ](#faq)
 - [Architecture](#architecture)
 - [Performance and metric choice](#performance-and-metric-choice)
+- [Real test run](#real-test-run)
+- [Example data used in this README](#example-data-used-in-this-readme)
 - [Contributing](#contributing)
 - [License](#license)
 - [Tags](#tags)
@@ -230,6 +232,24 @@ benchmarking raw embedding throughput.
 `compare_to_baseline(..., metric="cosine" | "euclidean")` selects the
 per-document distance metric; cosine distance (the default) is scale
 invariant, while Euclidean distance also reflects magnitude changes.
+
+## Real test run
+
+A real, passing `pytest -q` run against this repository:
+
+![pytest -q output, 97 passed](docs/test-run.png)
+
+## Example data used in this README
+
+The hero screenshot above ran against the real canary fixtures committed
+in `examples/canary/`. Here is `doc1.txt`, one of the three small mock
+documents used as the canary set for that run:
+
+```text
+Retrieval augmented generation combines a language model with an external
+knowledge store. When the store's embeddings drift from the model that
+indexed them, retrieval quality degrades silently.
+```
 
 ## Contributing
 
