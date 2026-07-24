@@ -19,6 +19,10 @@
   <em>A real capture of <code>edw init-baseline</code> and <code>edw check --summary</code> run against this repo's own example canary set in <code>examples/canary/</code>.</em>
 </p>
 
+<p align="center">
+  <img src="docs/how-it-works.png" width="900" alt="How embedding-drift-watch works: canary docs are chunked and embedded offline, saved as a provenance-tracked baseline, then re-embedded and compared on later runs to gate on drift status" />
+</p>
+
 ## Contents
 
 - [Why embedding-drift-watch](#why-embedding-drift-watch)
